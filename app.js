@@ -727,7 +727,7 @@ async function init() {
 
   // Load real 220 blueprints dataset
   try {
-    const res = await fetch("./data/blueprints.json");
+    const res = await fetch("./blueprints.json");
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     STATE.meta = data.meta;
