@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <rect width="128" height="128" rx="28" fill="#050507"/>
+  <circle cx="64" cy="64" r="50" stroke="url(#ring)" stroke-width="1.5" stroke-dasharray="4 6" opacity="0.55"/>
+  <path d="M64 14L114 64L64 114L14 64L64 14Z" stroke="url(#dia)" stroke-width="4" fill="#0B0C10"/>
+  <path d="M64 26L102 64L64 102L26 64L64 26Z" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>
+  <path d="M64 38L82 56L72 66L54 48L64 38Z" fill="#FFFFFF"/>
+  <path d="M46 56L82 72L72 82L46 66V56Z" fill="#A1A1AA"/>
+  <path d="M64 90L46 72L56 62L74 80L64 90Z" fill="#E4E4E7"/>
+  <defs>
+    <linearGradient id="dia" x1="14" y1="14" x2="114" y2="114" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="0.5" stop-color="#71717A"/>
+      <stop offset="1" stop-color="#E4E4E7"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="14" y1="14" x2="114" y2="114" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#3F3F46"/>
+    </linearGradient>
+  </defs>
+</svg>
