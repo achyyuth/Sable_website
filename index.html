@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#000000" />
-  <title>Sable — Discord Server Templates</title>
+  <title>Sable — Real Discord Server Templates</title>
 
   <!-- Monochrome Sable Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23000000'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%23ffffff' stroke-opacity='0.22' stroke-width='2'/%3E%3Cpath d='M42 18H25.5C21.36 18 18 21.36 18 25.5C18 29.64 21.36 33 25.5 33H38.5C42.64 33 46 36.36 46 40.5C46 44.64 42.64 48 38.5 48H20' fill='none' stroke='%23ffffff' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='44' cy='18' r='3' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23000000'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%23ffffff' stroke-opacity='0.24' stroke-width='2'/%3E%3Cpath d='M42 18H25.5C21.36 18 18 21.36 18 25.5C18 29.64 21.36 33 25.5 33H38.5C42.64 33 46 36.36 46 40.5C46 44.64 42.64 48 38.5 48H20' fill='none' stroke='%23ffffff' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='44' cy='18' r='3' fill='%23ffffff'/%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23000000'/%3E%3Cpath d='M42 18H25.5C21.36 18 18 21.36 18 25.5C18 29.64 21.36 33 25.5 33H38.5C42.64 33 46 36.36 46 40.5C46 44.64 42.64 48 38.5 48H20' fill='none' stroke='%23ffffff' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -17,21 +17,22 @@
 
   <style>
     :root {
-      --bg: #000000;
-      --surface: #09090b;
-      --card: #0e0e11;
-      --card-hover: #141418;
-      --elev: #18181c;
-      --border: rgba(255, 255, 255, 0.09);
+      --bg: #050507;
+      --surface: #0b0b0e;
+      --card: #101014;
+      --card-hover: #16161c;
+      --elev: #1b1b22;
+      --border: rgba(255, 255, 255, 0.085);
       --border-hover: rgba(255, 255, 255, 0.22);
       --border-strong: rgba(255, 255, 255, 0.36);
-      --text: #ffffff;
+      --text: #fafafa;
       --text-2: #a1a1aa;
-      --text-3: #63636e;
+      --text-3: #686875;
       --white: #ffffff;
       --black: #000000;
-      --danger: #ef4444;
-      --radius: 14px;
+      --ok: #4ade80;
+      --danger: #f87171;
+      --radius: 13px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -47,18 +48,14 @@
       overflow-x: hidden;
     }
 
-    .bg-grid {
+    .bg-glow {
       position: fixed;
       inset: 0;
       z-index: -1;
       pointer-events: none;
-      background-image:
-        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(255, 255, 255, 0.11), transparent 70%),
-        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-      background-size: 100% 100%, 44px 44px, 44px 44px;
-      mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.4) 55%, rgba(0,0,0,0) 100%);
-      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.4) 55%, rgba(0,0,0,0) 100%);
+      background:
+        radial-gradient(640px 360px at 88% 0%, rgba(255, 255, 255, 0.09), transparent 70%),
+        radial-gradient(500px 300px at 15% 5%, rgba(255, 255, 255, 0.04), transparent 70%);
     }
 
     a { color: inherit; text-decoration: none; }
@@ -69,14 +66,14 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(0, 0, 0, 0.8);
+      background: rgba(5, 5, 7, 0.85);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
     }
 
     .nav-inner {
-      max-width: 1180px;
+      max-width: 1080px;
       margin: 0 auto;
       padding: 12px 18px;
       display: flex;
@@ -88,34 +85,22 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       font-family: 'Space Grotesk', sans-serif;
       font-weight: 700;
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       letter-spacing: -0.03em;
       flex-shrink: 0;
     }
 
     .brand-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
-      background: #0a0a0c;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: #0e0e12;
       border: 1px solid rgba(255, 255, 255, 0.22);
       display: grid;
       place-items: center;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
-    }
-
-    .brand-tag {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.64rem;
-      font-weight: 500;
-      color: var(--text-3);
-      border: 1px solid var(--border);
-      padding: 2px 6px;
-      border-radius: 999px;
-      letter-spacing: 0.06em;
     }
 
     .nav-right {
@@ -134,7 +119,7 @@
       justify-content: center;
       gap: 7px;
       padding: 8px 14px;
-      border-radius: 10px;
+      border-radius: 9px;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
@@ -147,40 +132,20 @@
 
     .btn:hover { background: var(--elev); border-color: var(--border-hover); }
     .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
-    .btn-white {
-      background: var(--white);
-      color: var(--black);
-      border-color: var(--white);
-    }
-    .btn-white:hover {
-      background: #e4e4e7;
-      border-color: #e4e4e7;
-      color: var(--black);
-    }
+    .btn-white { background: var(--white); color: var(--black); border-color: var(--white); }
+    .btn-white:hover { background: #e4e4e7; border-color: #e4e4e7; color: var(--black); }
 
-    .btn-ghost {
-      background: transparent;
-      border-color: var(--border);
-      color: var(--text-2);
-    }
-    .btn-ghost:hover {
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text);
-      border-color: var(--border-hover);
-    }
+    .btn-ghost { background: transparent; border-color: var(--border); color: var(--text-2); }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.06); color: var(--text); border-color: var(--border-hover); }
 
-    .btn-danger {
-      background: rgba(239, 68, 68, 0.1);
-      border-color: rgba(239, 68, 68, 0.28);
-      color: #f87171;
-    }
-    .btn-danger:hover { background: rgba(239, 68, 68, 0.18); }
+    .btn-danger { background: rgba(248, 113, 113, 0.1); border-color: rgba(248, 113, 113, 0.28); color: var(--danger); }
+    .btn-danger:hover { background: rgba(248, 113, 113, 0.18); }
 
     .btn-sm { padding: 6px 11px; font-size: 0.78rem; border-radius: 8px; }
-    .btn-lg { padding: 11px 20px; font-size: 0.9rem; border-radius: 11px; }
+    .btn-lg { padding: 11px 20px; font-size: 0.9rem; border-radius: 10px; }
 
-    /* User pill */
     .user-chip {
       display: inline-flex;
       align-items: center;
@@ -189,178 +154,67 @@
       border-radius: 999px;
       background: var(--card);
       border: 1px solid var(--border);
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       font-weight: 600;
-      max-width: 175px;
+      max-width: 165px;
     }
 
     .user-chip img {
-      width: 24px;
-      height: 24px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
       object-fit: cover;
       border: 1px solid var(--border-hover);
       flex-shrink: 0;
     }
 
-    .user-chip .uname {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
+    .user-chip .uname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
     .exit-btn {
       background: none;
       border: none;
       color: var(--text-3);
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 600;
       cursor: pointer;
-      padding: 3px 6px;
+      padding: 2px 6px;
       border-radius: 999px;
       flex-shrink: 0;
-      transition: color 0.15s, background 0.15s;
     }
     .exit-btn:hover { color: #fff; background: rgba(255,255,255,0.1); }
 
-    /* ===== MAIN ===== */
-    .container {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0 18px 80px;
-    }
+    /* ===== CONTAINER & HERO ===== */
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 18px 80px; }
 
-    /* Hero */
-    .hero {
-      padding: 54px 0 36px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .hero-emblem {
-      width: 58px;
-      height: 58px;
-      border-radius: 16px;
-      background: linear-gradient(180deg, #16161a 0%, #070709 100%);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      display: grid;
-      place-items: center;
-      margin-bottom: 18px;
-      box-shadow: 0 16px 48px rgba(255, 255, 255, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-    }
-
-    .hero-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 5px 13px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      color: var(--text-2);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      margin-bottom: 18px;
-    }
-
-    .live-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #ffffff;
-      box-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
-    }
+    .hero { padding: 42px 0 28px; max-width: 740px; }
 
     .hero h1 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(2.15rem, 6vw, 3.8rem);
+      font-size: clamp(2rem, 5.2vw, 2.9rem);
       font-weight: 700;
-      letter-spacing: -0.04em;
-      line-height: 1.06;
-      max-width: 760px;
-      margin-bottom: 16px;
+      letter-spacing: -0.035em;
+      line-height: 1.1;
+      margin-bottom: 12px;
     }
 
-    .hero h1 span {
-      background: linear-gradient(180deg, #ffffff 10%, #71717a 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
+    .hero p { color: var(--text-2); font-size: 0.96rem; line-height: 1.62; }
 
-    .hero p {
-      max-width: 560px;
-      color: var(--text-2);
-      font-size: 0.98rem;
-      margin-bottom: 26px;
-    }
-
-    .hero-cta {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 32px;
-    }
-
-    .stats-bar {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(96px, 1fr));
-      gap: 1px;
-      background: var(--border);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      width: 100%;
-      max-width: 440px;
-    }
-
-    .stat {
-      background: var(--surface);
-      padding: 13px 16px;
-      text-align: center;
-    }
-
-    .stat-num {
+    .inline-link {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 1.15rem;
-      font-weight: 600;
-      color: var(--text);
+      font-size: 0.84em;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      color: #fff;
+      white-space: nowrap;
     }
 
-    .stat-label {
-      font-size: 0.68rem;
-      color: var(--text-3);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-top: 2px;
-    }
+    /* ===== SEARCH BAR ===== */
+    .search-bar { display: flex; gap: 10px; margin-bottom: 20px; }
+    .search-wrap { flex: 1; position: relative; }
 
-    /* ===== CONTROLS ===== */
-    .controls {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .search-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .search-box {
-      flex: 1;
-      min-width: 220px;
-      position: relative;
-    }
-
-    .search-box svg {
+    .search-wrap svg {
       position: absolute;
       left: 13px;
       top: 50%;
@@ -371,8 +225,8 @@
 
     .input, .select, .textarea {
       width: 100%;
-      padding: 11px 14px;
-      border-radius: 11px;
+      padding: 10px 14px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface);
       font-size: 0.9rem;
@@ -380,181 +234,131 @@
       transition: border-color 0.15s, background 0.15s;
     }
 
-    .search-box .input { padding-left: 38px; }
+    .search-wrap .input { padding-left: 38px; }
     .input::placeholder, .textarea::placeholder { color: var(--text-3); }
-    .input:focus, .select:focus, .textarea:focus {
-      border-color: rgba(255, 255, 255, 0.42);
-      background: #0d0d10;
-    }
+    .input:focus, .select:focus, .textarea:focus { border-color: rgba(255, 255, 255, 0.38); background: #0f0f13; }
+    .textarea { resize: vertical; min-height: 82px; }
 
-    .select {
-      width: auto;
-      min-width: 165px;
-      cursor: pointer;
-    }
-
-    .textarea { resize: vertical; min-height: 86px; }
-
-    /* Category bar + 30-category drawer toggle */
-    .cat-header {
+    /* ===== FILTER MATRIX ===== */
+    .filter-matrix {
       display: flex;
-      align-items: flex-start;
-      gap: 8px;
+      flex-direction: column;
+      gap: 12px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 26px;
     }
 
-    .cats {
-      display: flex;
-      gap: 7px;
-      overflow-x: auto;
-      padding: 2px 0 4px;
-      scrollbar-width: none;
-      flex: 1;
-    }
-    .cats::-webkit-scrollbar { display: none; }
+    .filter-row { display: grid; grid-template-columns: 78px 1fr; gap: 12px; align-items: start; }
+    .filter-label { font-size: 0.78rem; font-weight: 600; color: var(--text-3); padding-top: 6px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
 
-    .cats.expanded {
-      flex-wrap: wrap;
-      overflow-x: visible;
-    }
-
-    .cat-toggle {
-      flex-shrink: 0;
-      margin-top: 2px;
-      padding: 7px 11px;
-      border-radius: 999px;
-      border: 1px solid var(--border-hover);
-      background: var(--card);
-      color: var(--text);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.14s;
-    }
-    .cat-toggle:hover { background: var(--elev); border-color: var(--border-strong); }
-    .cat-toggle.open { background: var(--white); color: var(--black); border-color: var(--white); }
-
-    .cat-btn {
-      padding: 7px 13px;
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text-2);
-      font-size: 0.79rem;
-      font-weight: 600;
+      font-size: 0.78rem;
+      font-weight: 500;
       cursor: pointer;
-      white-space: nowrap;
       transition: all 0.14s;
     }
 
-    .cat-btn:hover { color: var(--text); border-color: var(--border-hover); }
-    .cat-btn.active {
-      background: var(--white);
-      border-color: var(--white);
-      color: var(--black);
+    .pill:hover { color: var(--text); border-color: var(--border-hover); }
+    .pill.active { background: var(--white); border-color: var(--white); color: var(--black); font-weight: 600; }
+    .pill-count { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; opacity: 0.6; }
+
+    /* ===== SECTIONS & CARDS ===== */
+    .section-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .section-title { font-size: 0.88rem; font-weight: 700; color: var(--text); }
+    .section-sub { font-size: 0.76rem; color: var(--text-3); font-family: 'JetBrains Mono', monospace; }
+
+    .picked-wrap { margin-bottom: 34px; }
+    .picked-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    .picked-grid .card:first-child {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, #121218 0%, #0c0c10 100%);
+      border-color: rgba(255, 255, 255, 0.16);
     }
 
-    .results-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 0.78rem;
-      color: var(--text-3);
-      font-family: 'JetBrains Mono', monospace;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-
-    /* ===== GRID & CARDS ===== */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 14px;
-    }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px;
+      padding: 16px 18px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      transition: border-color 0.16s, background 0.16s, transform 0.16s;
-      position: relative;
-    }
-
-    .card:hover {
-      background: var(--card-hover);
-      border-color: var(--border-hover);
-      transform: translateY(-2px);
-    }
-
-    .card-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
       gap: 10px;
-    }
-
-    .badges { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-
-    .badge {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.67rem;
-      font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--text-2);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .badge-white {
-      background: var(--white);
-      color: var(--black);
-      border-color: var(--white);
-    }
-
-    .upvote-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 5px 9px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-2);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      font-weight: 600;
       cursor: pointer;
-      transition: all 0.14s;
+      transition: border-color 0.16s, background 0.16s, transform 0.14s;
+    }
+
+    .card:hover { background: var(--card-hover); border-color: var(--border-hover); transform: translateY(-1px); }
+
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .card-ident { display: flex; align-items: center; gap: 10px; min-width: 0; }
+
+    .tpl-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: #18181f;
+      border: 1px solid var(--border-hover);
+      display: grid;
+      place-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+      color: #fff;
       flex-shrink: 0;
     }
 
-    .upvote-btn:hover { border-color: var(--border-strong); color: var(--text); }
-    .upvote-btn.upvoted {
-      background: var(--white);
-      border-color: var(--white);
-      color: var(--black);
-    }
-
+    .card-title-wrap { display: flex; align-items: center; gap: 6px; min-width: 0; }
     .card-title {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.06rem;
+      font-size: 0.98rem;
       font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--text);
+      letter-spacing: -0.015em;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .verified-dot {
+      display: inline-grid;
+      place-items: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--white);
+      color: var(--black);
+      font-size: 0.62rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .live-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.64rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--white);
+      color: var(--black);
+      text-transform: uppercase;
+      flex-shrink: 0;
     }
 
     .card-desc {
       color: var(--text-2);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
+      line-height: 1.5;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
@@ -562,11 +366,11 @@
       flex: 1;
     }
 
-    .card-code {
+    .card-link-row {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.74rem;
-      color: var(--text-3);
-      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-2);
+      background: rgba(255, 255, 255, 0.035);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 6px 10px;
@@ -576,88 +380,108 @@
       gap: 8px;
     }
 
-    .tags-list {
-      display: flex;
-      gap: 5px;
-      flex-wrap: wrap;
-    }
+    .card-link-url { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-    .tag-pill {
+    .card-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .tag {
       font-size: 0.71rem;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 5px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
-      color: var(--text-3);
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      color: var(--text-2);
     }
+    .tag-lang { color: var(--text); background: rgba(255, 255, 255, 0.08); }
 
-    .card-footer {
+    .card-foot {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding-top: 12px;
+      padding-top: 10px;
       border-top: 1px solid var(--border);
-    }
-
-    .creator {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
-
-    .avatar-monogram {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: #1a1a1f;
-      border: 1px solid var(--border-hover);
-      display: grid;
-      place-items: center;
+      font-size: 0.75rem;
+      color: var(--text-3);
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: #fff;
-      flex-shrink: 0;
     }
 
-    .creator img {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1px solid var(--border-hover);
-      flex-shrink: 0;
-    }
+    .foot-right { display: flex; align-items: center; gap: 8px; }
 
-    .creator span {
-      font-size: 0.8rem;
-      color: var(--text-2);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .card-actions { display: flex; gap: 6px; flex-shrink: 0; }
-
-    .load-more-wrap {
-      display: flex;
-      flex-direction: column;
+    .star-btn {
+      display: inline-flex;
       align-items: center;
-      gap: 10px;
-      margin-top: 28px;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-2);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s;
     }
+
+    .star-btn:hover { border-color: var(--border-strong); color: #fff; }
+    .star-btn.starred { background: var(--white); border-color: var(--white); color: var(--black); }
+
+    .load-more-wrap { display: flex; justify-content: center; margin-top: 24px; }
 
     .empty {
       grid-column: 1 / -1;
       text-align: center;
-      padding: 58px 20px;
+      padding: 52px 20px;
       background: var(--surface);
       border: 1px dashed var(--border-hover);
       border-radius: var(--radius);
       color: var(--text-2);
     }
+
+    /* ===== FAQ + CTA ===== */
+    .faq-section {
+      margin-top: 56px;
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .faq-list { display: flex; flex-direction: column; }
+    .faq-item { border-bottom: 1px solid var(--border); }
+
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 16px 0;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .faq-q .plus { font-family: 'JetBrains Mono', monospace; color: var(--text-2); font-size: 1.1rem; transition: transform 0.18s; flex-shrink: 0; }
+    .faq-item.open .faq-q .plus { transform: rotate(45deg); color: #fff; }
+    .faq-a { display: none; padding-bottom: 16px; color: var(--text-2); font-size: 0.86rem; line-height: 1.6; }
+    .faq-item.open .faq-a { display: block; }
+
+    .cta-card {
+      background: linear-gradient(180deg, #131318 0%, #0b0b0f 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 26px;
+    }
+
+    .cta-card h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.55rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.18; margin-bottom: 12px; }
+    .cta-card p { color: var(--text-2); font-size: 0.9rem; line-height: 1.6; margin-bottom: 20px; }
 
     /* ===== MODALS ===== */
     .overlay {
@@ -670,36 +494,25 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
     }
     .overlay.open { display: flex; }
 
     .modal {
       width: 100%;
-      max-width: 540px;
-      max-height: 90vh;
+      max-width: 570px;
+      max-height: 92vh;
       overflow-y: auto;
-      background: #0a0a0c;
+      background: #0a0a0d;
       border: 1px solid var(--border-hover);
       border-radius: 16px;
-      padding: 22px;
-      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.9);
+      padding: 20px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.92);
     }
 
-    .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .modal-head h2 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.2rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
+    .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .modal-title-row { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .modal-head h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; font-weight: 700; letter-spacing: -0.02em; }
 
     .close-btn {
       background: var(--card);
@@ -712,84 +525,147 @@
       font-size: 1.15rem;
       display: grid;
       place-items: center;
+      flex-shrink: 0;
     }
     .close-btn:hover { color: #fff; border-color: var(--border-hover); }
 
-    .form-group { margin-bottom: 13px; }
-    .form-group label {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 600;
+    .link-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #000;
+      border: 1px solid var(--border-hover);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      margin: 14px 0;
+      flex-wrap: wrap;
+    }
+    .link-box-url { word-break: break-all; color: #fff; flex: 1; min-width: 160px; }
+    .link-box-actions { display: flex; gap: 6px; flex-shrink: 0; }
+
+    .pv-tabs {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .pv-tabs-left { display: flex; gap: 6px; }
+
+    .pv-tab {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
       color: var(--text-2);
-      margin-bottom: 6px;
-      letter-spacing: 0.02em;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
     }
+    .pv-tab:hover { color: #fff; }
+    .pv-tab.active { background: var(--white); color: var(--black); }
 
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
+    .sync-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--text-3); }
+    .sync-badge.live { color: var(--ok); }
 
-    .hint { font-size: 0.72rem; color: var(--text-3); margin-top: 4px; }
-
-    .dc-preview {
+    .dc-shell {
       background: #050507;
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 14px;
-      margin: 14px 0;
+      max-height: 320px;
+      overflow-y: auto;
     }
 
-    .dc-preview-head {
+    .dc-group { margin-bottom: 12px; }
+    .dc-group:last-child { margin-bottom: 0; }
+    .dc-cat-name {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.69rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--text-3);
+      text-transform: uppercase;
+      margin-bottom: 5px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      color: var(--text-3);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding-bottom: 10px;
-      margin-bottom: 8px;
-      border-bottom: 1px solid var(--border);
+      gap: 5px;
     }
+    .dc-ch { padding: 4px 8px 4px 12px; border-radius: 6px; color: #d4d4d8; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; }
+    .dc-ch:hover { background: rgba(255, 255, 255, 0.06); color: #fff; }
 
-    .dc-cat {
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: var(--text-3);
-      text-transform: uppercase;
-      margin: 10px 0 4px;
-      padding-left: 4px;
+    .roles-wrap { display: flex; flex-wrap: wrap; gap: 7px; }
+    .role-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #121216;
+      border: 1px solid var(--border-hover);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #e4e4e7;
     }
+    .role-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
 
-    .dc-channel {
-      padding: 5px 8px;
-      border-radius: 6px;
-      color: #d4d4d8;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
-    }
-    .dc-channel:hover { background: rgba(255, 255, 255, 0.06); color: #fff; }
+    .steps-list { display: flex; flex-direction: column; gap: 10px; font-size: 0.85rem; color: var(--text-2); }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 700; padding: 2px 6px; border-radius: 5px; background: rgba(255, 255, 255, 0.1); color: #fff; flex-shrink: 0; }
 
-    .code-box {
+    .modal-foot {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: #000;
-      border: 1px solid var(--border-hover);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.84rem;
-      margin-bottom: 14px;
-      word-break: break-all;
+      padding-top: 14px;
+      margin-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--text-2);
     }
 
-    /* Toast */
+    /* Submit Modal */
+    .fetch-row { display: flex; gap: 8px; }
+    .fetch-status {
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 0.77rem;
+      font-family: 'JetBrains Mono', monospace;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-2);
+      display: none;
+      white-space: pre-wrap;
+    }
+    .fetch-status.show { display: block; }
+    .fetch-status.ok { border-color: rgba(74, 222, 128, 0.35); color: var(--ok); background: rgba(74, 222, 128, 0.06); }
+    .fetch-status.err { border-color: rgba(248, 113, 113, 0.35); color: var(--danger); background: rgba(248, 113, 113, 0.06); }
+
+    .mini-preview {
+      margin-top: 10px;
+      background: #050507;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      max-height: 180px;
+      overflow-y: auto;
+      display: none;
+    }
+    .mini-preview.show { display: block; }
+
+    .form-group { margin-bottom: 13px; }
+    .form-group label { display: block; font-size: 0.78rem; font-weight: 600; color: var(--text-2); margin-bottom: 5px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .hint { font-size: 0.72rem; color: var(--text-3); margin-top: 4px; }
+
     .toast {
       position: fixed;
       bottom: 22px;
@@ -805,239 +681,345 @@
       pointer-events: none;
       transition: all 0.2s;
       z-index: 100;
-      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.75);
       white-space: nowrap;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     footer {
       border-top: 1px solid var(--border);
-      padding: 28px 18px;
+      padding: 26px 18px;
       text-align: center;
       color: var(--text-3);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-family: 'JetBrains Mono', monospace;
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 760px) {
+      .grid, .picked-grid, .faq-section { grid-template-columns: 1fr; }
+      .filter-row { grid-template-columns: 1fr; gap: 6px; }
+      .filter-label { padding-top: 0; }
+    }
+
+    @media (max-width: 600px) {
       .desktop-only { display: none; }
-      .brand-tag { display: none; }
       .nav-inner { padding: 10px 14px; }
-      .hero { padding: 38px 0 28px; }
+      .hero { padding: 30px 0 22px; }
       .form-row { grid-template-columns: 1fr; }
-      .grid { grid-template-columns: 1fr; }
-      .select { width: 100%; }
-      .user-chip { max-width: 138px; }
+      .user-chip { max-width: 132px; }
     }
   </style>
 </head>
 <body>
-  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
 
   <!-- Navbar -->
   <header class="nav">
     <div class="nav-inner">
       <a class="brand" href="#">
         <span class="brand-icon" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 64 64" fill="none">
+          <svg width="17" height="17" viewBox="0 0 64 64" fill="none">
             <path d="M43 16H24.5C19.8 16 16 19.8 16 24.5C16 29.2 19.8 33 24.5 33H39.5C44.2 33 48 36.8 48 41.5C48 46.2 44.2 50 39.5 50H19" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
             <circle cx="45" cy="16" r="3.5" fill="#ffffff"/>
           </svg>
         </span>
         <span>Sable</span>
-        <span class="brand-tag">v3</span>
       </a>
 
       <div class="nav-right">
         <a
-          class="btn btn-ghost desktop-only"
+          class="btn btn-white btn-sm desktop-only"
           href="https://discord.com/oauth2/authorize?client_id=1584760279391141962&permissions=8&scope=bot%20applications.commands"
           target="_blank"
           rel="noopener"
-        >Invite Bot</a>
-        <button class="btn btn-white btn-sm" id="openSubmitBtn">+ Submit</button>
+        >Add to Discord</a>
+        <button class="btn btn-sm" id="openSubmitBtn">+ Submit / Bulk</button>
         <div id="authArea">
-          <button class="btn btn-sm" id="loginBtn">Sign in</button>
+          <button class="btn btn-sm btn-ghost" id="loginBtn">Log In</button>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- Main -->
   <main class="container">
+    <!-- Hero -->
     <section class="hero">
-      <div class="hero-emblem" aria-hidden="true">
-        <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
-          <path d="M43 16H24.5C19.8 16 16 19.8 16 24.5C16 29.2 19.8 33 24.5 33H39.5C44.2 33 48 36.8 48 41.5C48 46.2 44.2 50 39.5 50H19" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="45" cy="16" r="3.5" fill="#ffffff"/>
-        </svg>
+      <h1>Discord server templates</h1>
+      <p>
+        Every listing is a real, working <span class="inline-link">https://discord.new/...</span> template across 34 categories — from <strong>French Class</strong> and <strong>ASCII</strong> to <strong>Gaming</strong> and <strong>Chill</strong>.
+        Preview live channels straight from Discord, then tap <strong>Use ↗</strong> or <strong>Copy Link</strong>.
+      </p>
+    </section>
+
+    <!-- Search Bar (also previews any pasted discord.new or xenon.bot/templates link!) -->
+    <section class="search-bar">
+      <div class="search-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input class="input" id="searchInput" type="search" placeholder="Search 34 categories or paste any discord.new / xenon.bot template link" />
+      </div>
+      <button class="btn btn-white" id="searchBtn" type="button">Search</button>
+    </section>
+
+    <!-- Filter Matrix -->
+    <section class="filter-matrix">
+      <div class="filter-row">
+        <div class="filter-label">Sort</div>
+        <div class="pills" id="sortPills">
+          <button class="pill active" data-sort="starred">Most starred</button>
+          <button class="pill" data-sort="trending">Most used</button>
+          <button class="pill" data-sort="recent">Recently added</button>
+        </div>
       </div>
 
-      <div class="hero-pill">
-        <span class="live-dot"></span>
-        <span>Sable Template Directory</span>
+      <div class="filter-row">
+        <div class="filter-label">Topic (34)</div>
+        <div class="pills" id="topicPills"></div>
       </div>
 
-      <h1>Build your Discord server <span>in seconds.</span></h1>
-      <p>600 curated Discord server layouts across 30 categories — from Indie, Chill, and ASCII to Esports and Dev hubs. Preview, upvote, and deploy cleanly.</p>
-
-      <div class="hero-cta">
-        <a
-          class="btn btn-white btn-lg"
-          href="https://discord.com/oauth2/authorize?client_id=1584760279391141962&permissions=8&scope=bot%20applications.commands"
-          target="_blank"
-          rel="noopener"
-        >
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
-          Add Sable to Discord
-        </a>
-        <button class="btn btn-lg" id="heroSubmitBtn">Submit a Template</button>
-      </div>
-
-      <div class="stats-bar">
-        <div class="stat">
-          <div class="stat-num" id="statTemplates">—</div>
-          <div class="stat-label">Templates</div>
-        </div>
-        <div class="stat">
-          <div class="stat-num" id="statUpvotes">—</div>
-          <div class="stat-label">Live Upvotes</div>
-        </div>
-        <div class="stat">
-          <div class="stat-num" id="statCategories">30</div>
-          <div class="stat-label">Categories</div>
-        </div>
+      <div class="filter-row">
+        <div class="filter-label">Language</div>
+        <div class="pills" id="langPills"></div>
       </div>
     </section>
 
-    <!-- Search & Filters -->
-    <section class="controls">
-      <div class="search-row">
-        <div class="search-box">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <input class="input" id="searchInput" type="search" placeholder="Search 600+ templates by name, category, code, tag, or creator..." />
+    <!-- Picked by the Sable team -->
+    <section class="picked-wrap" id="pickedSection">
+      <div class="section-head">
+        <span class="section-title">Picked by the Sable team</span>
+        <span class="section-sub">Rotates daily · 100% real discord.new links</span>
+      </div>
+      <div class="picked-grid" id="pickedGrid"></div>
+    </section>
+
+    <!-- All Templates Grid -->
+    <section>
+      <div class="section-head">
+        <span class="section-title" id="countHeading">Templates</span>
+        <span class="section-sub" id="activeFilterNote"></span>
+      </div>
+      <div class="grid" id="templateGrid">
+        <div class="empty">Loading templates...</div>
+      </div>
+      <div class="load-more-wrap" id="loadMoreWrap" style="display:none;">
+        <button class="btn btn-white" id="loadMoreBtn">Load More Templates</button>
+      </div>
+    </section>
+
+    <!-- FAQ + Submit CTA -->
+    <section class="faq-section">
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button">
+            <span>How do I apply a template in Discord?</span>
+            <span class="plus">+</span>
+          </button>
+          <div class="faq-a">Tap <strong>Use ↗</strong> (or click <strong>Copy Link</strong> and open the <span class="inline-link">https://discord.new/...</span> link). Discord immediately opens the "Create a Server" popup showing every channel and role—pick a server name and press <strong>Create</strong>.</div>
         </div>
-        <select class="select" id="sortSelect" aria-label="Sort templates">
-          <option value="featured">Featured</option>
-          <option value="upvotes">Most Upvoted</option>
-          <option value="newest">Newest First</option>
-          <option value="channels">Most Channels</option>
-          <option value="alpha">A &rarr; Z</option>
-        </select>
+        <div class="faq-item">
+          <button class="faq-q" type="button">
+            <span>Can I bulk-import dozens of discord.new links at once?</span>
+            <span class="plus">+</span>
+          </button>
+          <div class="faq-a">Yes! Click <strong>+ Submit / Bulk</strong> → switch to the <strong>Bulk Import</strong> tab, paste a list of <span class="inline-link">discord.new/...</span> or <span class="inline-link">xenon.bot/templates/...</span> links, pick a topic, and hit <strong>Import All</strong>. Sable fetches every template's real channels &amp; roles from Discord automatically and saves them to your database!</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">
+            <span>How do I create a discord.new link from my own server?</span>
+            <span class="plus">+</span>
+          </button>
+          <div class="faq-a">Open Discord on Desktop or browser → <strong>Server Settings</strong> → <strong>Server Template</strong> → give it a title and click <strong>Generate Template</strong> → Copy the link and paste it into <strong>+ Submit / Bulk</strong> here.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">
+            <span>Does a template include messages or members?</span>
+            <span class="plus">+</span>
+          </button>
+          <div class="faq-a">Never. Discord templates only copy categories, channels, roles, and permissions. Messages, members, bots, and custom emojis are never shared.</div>
+        </div>
       </div>
 
-      <div class="cat-header">
-        <button class="cat-toggle" id="toggleCatsBtn" type="button">All 30 &#9662;</button>
-        <div class="cats" id="categoryBar"></div>
+      <div class="cta-card">
+        <h2>Want to grow your library to 500+?</h2>
+        <p>Paste a single <span class="inline-link">discord.new</span> link or bulk-import dozens at once. Sable auto-loads every channel &amp; role straight from Discord's API with zero manual typing.</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-white btn-lg" id="ctaSubmitBtn">Submit / Bulk Import</button>
+          <a
+            class="btn btn-lg"
+            href="https://discord.com/oauth2/authorize?client_id=1584760279391141962&permissions=8&scope=bot%20applications.commands"
+            target="_blank"
+            rel="noopener"
+          >Add Sable</a>
+        </div>
       </div>
     </section>
-
-    <div class="results-bar">
-      <span id="resultsCount">Loading library...</span>
-      <span id="communityCount"></span>
-    </div>
-
-    <!-- Template Grid -->
-    <section class="grid" id="templateGrid">
-      <div class="empty">Loading templates...</div>
-    </section>
-
-    <!-- Load More -->
-    <div class="load-more-wrap" id="loadMoreWrap" style="display:none;">
-      <button class="btn btn-white btn-lg" id="loadMoreBtn">Load More Templates</button>
-    </div>
   </main>
 
   <footer>
-    SABLE &copy; <span id="year"></span> &middot; MONOCHROME EDITION &middot; 30 CATEGORIES &middot; SUPABASE + DISCORD OAUTH
+    SABLE &copy; <span id="year"></span> &middot; 34 CATEGORIES &middot; REAL DISCORD.NEW LINKS &middot; SUPABASE + DISCORD OAUTH
   </footer>
 
   <!-- Preview Modal -->
   <div class="overlay" id="previewOverlay">
     <div class="modal" role="dialog" aria-modal="true">
       <div class="modal-head">
-        <h2 id="pvTitle">Template</h2>
+        <div class="modal-title-row">
+          <div class="tpl-icon" id="pvIcon">◻</div>
+          <div>
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+              <h2 id="pvTitle">Template</h2>
+              <span class="verified-dot" id="pvVerified" title="Verified">✓</span>
+            </div>
+            <div style="font-size:0.75rem; color:var(--text-3); font-family:'JetBrains Mono',monospace;" id="pvMeta"></div>
+          </div>
+        </div>
         <button class="close-btn" id="closePreview" aria-label="Close">&times;</button>
       </div>
-      <div class="badges" id="pvBadges" style="margin-bottom: 12px;"></div>
-      <p id="pvDesc" style="color: var(--text-2); font-size: 0.9rem; margin-bottom: 14px;"></p>
 
-      <div class="code-box">
-        <span id="pvCodeText"></span>
-        <button class="btn btn-sm btn-white" id="pvCopyCode">Copy Code</button>
-      </div>
+      <p id="pvDesc" style="color: var(--text-2); font-size: 0.88rem; margin-bottom: 10px;"></p>
+      <div class="card-tags" id="pvTags"></div>
 
-      <div class="dc-preview">
-        <div class="dc-preview-head">
-          <span>Channel Structure</span>
-          <span id="pvCounts"></span>
+      <div class="link-box">
+        <span class="link-box-url" id="pvLinkText">https://discord.new/...</span>
+        <div class="link-box-actions">
+          <button class="btn btn-sm" id="pvCopyLink">Copy Link</button>
+          <a class="btn btn-sm btn-white" id="pvUseLink" href="#" target="_blank" rel="noopener">Use Template ↗</a>
         </div>
-        <div id="pvChannels"></div>
       </div>
 
-      <div class="card-footer" style="margin-top: 14px;">
-        <div class="creator" id="pvCreatorWrap"></div>
-        <div class="card-actions">
+      <div class="pv-tabs">
+        <div class="pv-tabs-left">
+          <button class="pv-tab active" data-pvtab="channels">Channels</button>
+          <button class="pv-tab" data-pvtab="roles">Roles</button>
+          <button class="pv-tab" data-pvtab="howto">How to apply</button>
+        </div>
+        <span class="sync-badge" id="pvSyncBadge"></span>
+      </div>
+
+      <div class="dc-shell" id="pvBody"></div>
+
+      <div class="modal-foot">
+        <span id="pvCreator">By Community</span>
+        <div style="display:flex; gap:8px; align-items:center;">
           <button class="btn btn-sm btn-danger" id="pvDeleteBtn" style="display:none;">Delete</button>
-          <button class="btn btn-sm" id="pvUpvoteBtn">&#9650; 0</button>
+          <button class="star-btn" id="pvStarBtn">★ 0</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Submit Modal -->
+  <!-- Submit + Bulk Import Modal -->
   <div class="overlay" id="submitOverlay">
     <div class="modal" role="dialog" aria-modal="true">
       <div class="modal-head">
-        <h2>Submit a Template</h2>
+        <h2>Add Discord Templates</h2>
         <button class="close-btn" id="closeSubmit" aria-label="Close">&times;</button>
       </div>
+
+      <div class="pv-tabs" style="margin-bottom: 14px;">
+        <div class="pv-tabs-left" id="submitModeTabs">
+          <button class="pv-tab active" type="button" data-smode="single">Single Link</button>
+          <button class="pv-tab" type="button" data-smode="bulk">Bulk Import (Multiple Links)</button>
+        </div>
+      </div>
+
+      <!-- SINGLE LINK FORM -->
       <form id="submitForm">
-        <div class="form-row">
-          <div class="form-group">
-            <label for="fCode">Template Code *</label>
-            <input class="input" id="fCode" required maxlength="64" placeholder="e.g. sable-indie-01" />
+        <div class="form-group">
+          <label for="fLink">Discord Template Link * (auto-loads channels &amp; roles)</label>
+          <div class="fetch-row">
+            <input
+              class="input"
+              id="fLink"
+              required
+              placeholder="https://discord.new/r2uhQjNFKYHA or xenon.bot/templates/..."
+              autocomplete="off"
+            />
+            <button class="btn btn-white" type="button" id="fetchBtn">Auto-Load</button>
           </div>
-          <div class="form-group">
-            <label for="fCategory">Category *</label>
-            <select class="select" id="fCategory" style="width:100%;" required></select>
-          </div>
+          <div class="hint">Accepts discord.new, discord.com/template, or xenon.bot/templates URLs.</div>
+          <div class="fetch-status" id="fetchStatus"></div>
+          <div class="mini-preview" id="fetchPreview"></div>
         </div>
 
-        <div class="form-group">
-          <label for="fName">Template Name *</label>
-          <input class="input" id="fName" required maxlength="80" placeholder="e.g. Cassette Indie Lounge" />
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fName">Template Name *</label>
+            <input class="input" id="fName" required maxlength="80" placeholder="Auto-filled from Discord..." />
+          </div>
+          <div class="form-group">
+            <label for="fCategory">Primary Category (34) *</label>
+            <select class="select" id="fCategory" required></select>
+          </div>
         </div>
 
         <div class="form-group">
           <label for="fDesc">Description *</label>
-          <textarea class="textarea" id="fDesc" required maxlength="400" placeholder="Describe the layout, roles, and best use case for this server..."></textarea>
+          <textarea class="textarea" id="fDesc" required maxlength="400" placeholder="Auto-filled from Discord (or describe what this server is for)..."></textarea>
         </div>
 
         <div class="form-row">
           <div class="form-group">
-            <label for="fChannels">Channels Count</label>
-            <input class="input" id="fChannels" type="number" min="1" max="500" value="24" />
+            <label for="fLang">Language</label>
+            <select class="select" id="fLang">
+              <option value="English">English</option>
+              <option value="Français">Français</option>
+              <option value="Português">Português</option>
+              <option value="Deutsch">Deutsch</option>
+              <option value="Español">Español</option>
+              <option value="Türkçe">Türkçe</option>
+              <option value="Malayalam">Malayalam</option>
+              <option value="Hindi">Hindi</option>
+            </select>
           </div>
           <div class="form-group">
-            <label for="fRoles">Roles Count</label>
-            <input class="input" id="fRoles" type="number" min="1" max="250" value="16" />
+            <label for="fTags">Extra Categories / Tags</label>
+            <input class="input" id="fTags" maxlength="120" placeholder="chill, indie, ascii & symbols" />
           </div>
         </div>
 
-        <div class="form-group">
-          <label for="fTags">Tags (comma separated)</label>
-          <input class="input" id="fTags" maxlength="120" placeholder="indie, chill, ascii, monochrome" />
-        </div>
-
-        <div class="form-group">
-          <label for="fPreview">Preview Channels (one per line or comma separated)</label>
-          <textarea class="textarea" id="fPreview" placeholder="#welcome&#10;#rules&#10;#announcements&#10;#general&#10;#media&#10;🔊 Lounge"></textarea>
-          <div class="hint">Displayed inside the live Discord preview modal.</div>
-        </div>
-
-        <button class="btn btn-white" type="submit" id="submitBtn" style="width:100%; padding: 12px;">
+        <button class="btn btn-white" type="submit" id="submitBtn" style="width:100%; padding: 11px;">
           Publish Template
+        </button>
+      </form>
+
+      <!-- BULK IMPORT FORM -->
+      <form id="bulkForm" style="display:none;">
+        <div class="form-group">
+          <label for="bLinks">Paste Multiple Template Links (one per line or space-separated)</label>
+          <textarea
+            class="textarea"
+            id="bLinks"
+            style="min-height: 150px; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem;"
+            placeholder="https://discord.new/r2uhQjNFKYHA&#10;https://discord.new/QbBpdssukNgE&#10;https://xenon.bot/templates/CUfwYnCsHsDk"
+            required
+          ></textarea>
+          <div class="hint">Sable extracts every valid Discord code, auto-fetches its real name, channels, and roles from Discord, and publishes each one straight to your Supabase database.</div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="bCategory">Category for Batch *</label>
+            <select class="select" id="bCategory" required></select>
+          </div>
+          <div class="form-group">
+            <label for="bLang">Language</label>
+            <select class="select" id="bLang">
+              <option value="English">English</option>
+              <option value="Français">Français</option>
+              <option value="Português">Português</option>
+              <option value="Deutsch">Deutsch</option>
+              <option value="Español">Español</option>
+              <option value="Türkçe">Türkçe</option>
+              <option value="Malayalam">Malayalam</option>
+              <option value="Hindi">Hindi</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="fetch-status" id="bulkStatus"></div>
+
+        <button class="btn btn-white" type="submit" id="bulkBtn" style="width:100%; padding: 11px; margin-top: 10px;">
+          Auto-Fetch &amp; Import All
         </button>
       </form>
     </div>
@@ -1053,83 +1035,30 @@
 
     const PAGE_SIZE = 24;
 
-    // ===== 30 CATEGORIES x 20 UNIQUE TEMPLATES = 600 TEMPLATES =====
-    const CATEGORY_SPECS = [{"name": "Community", "prefix": "com", "adjs": ["Monochrome", "Noir", "Harbor", "Midnight", "Marble", "Silver", "Urban", "Echo", "Horizon", "Civic"], "nouns": ["Commons", "Collective", "Plaza", "District"], "descs": ["Balanced community hub with smooth onboarding, self-roles, daily polls, and tidy moderation logs.", "Built for growing friend groups and social servers with events, starboard, and booster lounges.", "Clean all-purpose layout featuring introductions, media walls, active chats, and drop-in VCs.", "Zero-clutter social architecture tuned for high retention, leveling roles, and weekly giveaways."], "tags": ["community", "social", "hangout", "events", "giveaways", "leveling", "active", "starter"], "channels": [["#welcome", "#rules", "#announcements", "#self-roles", "#introductions", "#general", "#media", "#polls", "#bot-commands", "🔊 Main Lounge", "🔊 Late Night"], ["#start-here", "#events", "#chat", "#off-topic", "#memes", "#starboard", "#suggestions", "🔊 Hangout 01", "🔊 Hangout 02", "🔊 Music"]]}, {"name": "Chill", "prefix": "chl", "adjs": ["Velvet", "Quiet", "Dusk", "Drift", "Solstice", "Soft", "Mist", "Breeze", "Still", "Haze"], "nouns": ["Lounge", "Corner", "Haven", "Retreat"], "descs": ["Low-key late-night hangout built for relaxed conversations, coffee chats, and quiet voice calls.", "Stress-free chill server with minimal pings, soft channel naming, media drops, and ambient VC rooms.", "Cozy nocturnal space designed for small circles, night owls, shared playlists, and movie nights.", "Uncluttered hangout layout keeping only essential channels so conversations stay active and warm."], "tags": ["chill", "cozy", "night", "relaxed", "hangout", "lofi", "friends", "calm"], "channels": [["#welcome", "#rules", "#roles", "#lounge", "#late-night", "#pics-vibes", "#playlists", "#vent", "🔊 Quiet VC", "🔊 Rain & Chill", "🔊 Movie Night"], ["#info", "#intros", "#general", "#coffee-talk", "#pets-food", "#bot-spam", "🔊 Night Owls", "🔊 Ambient Radio"]]}, {"name": "Indie", "prefix": "ind", "adjs": ["Cassette", "Polaroid", "Subway", "Vinyl", "Analog", "Basement", "Alley", "Zine", "Loft", "Garage"], "nouns": ["Club", "Collective", "Records", "Society"], "descs": ["Underground indie culture server for alternative music, indie games, film recs, and zine creators.", "Lo-fi analog aesthetic space built for indie devs, bedroom musicians, and art-house discussions.", "Curated community for independent creators sharing demos, album swaps, pixel art, and devlogs.", "Raw, authentic layout tailored for indie game jams, bandcamp discoveries, and creative collabs."], "tags": ["indie", "underground", "alt", "bandcamp", "indiedev", "zine", "vintage", "creative"], "channels": [["#welcome", "#manifesto", "#announcements", "#main-floor", "#indie-music", "#indie-games", "#film-recs", "#diy-showcase", "🔊 Listening Room", "🔊 Garage Jam"], ["#info", "#roles", "#lounge", "#bandcamp-finds", "#devlogs", "#pixel-art", "#collabs", "🔊 Vinyl Spin", "🔊 Late Studio"]]}, {"name": "ASCII & Symbols", "prefix": "asc", "adjs": ["Glyph", "Unicode", "Kaos", "Braille", "Monolith", "Frame", "Grid", "Sigil", "Cipher", "Text"], "nouns": ["Archive", "Decor", "Vault", "Layout"], "descs": ["Precision-aligned ASCII and Unicode box-drawing server layout with symmetrical category dividers.", "Crafted with crisp terminal borders, Braille art banners, and minimalist symbol prefixes throughout.", "Built for decor collectors and monochrome servers showcasing custom dividers, kaomojis, and bios.", "Clean ASCII-structured architecture designed to render sharply on both Android and Desktop Discord."], "tags": ["ascii", "symbols", "unicode", "dividers", "decor", "kaomoji", "braille", "layout"], "channels": [["╭・welcome", "│・rules", "╰・roles", "╭・general", "│・ascii-art", "│・dividers", "╰・symbols", "🔊・void-01", "🔊・void-02"], ["╔═・info", "╠═・announcements", "╚═・verify", "╔═・chat", "╠═・fonts-bios", "╠═・kaomoji", "╚═・requests", "🔊・terminal"]]}, {"name": "Aesthetic", "prefix": "aes", "adjs": ["Sable", "Ivory", "Porcelain", "Silk", "Alabaster", "Pearl", "Opal", "Chalk", "Linen", "Blanc"], "nouns": ["Atelier", "Boutique", "Gallery", "Maison"], "descs": ["Editorial black-and-white aesthetic server built for profile icons, banners, and clean decor drops.", "Refined visual community with balanced unicode headers, color roles, and curated moodboards.", "Minimalist aesthetic hub tailored for pfp requests, matching icons, partnerships, and calm chat.", "High-taste monochrome layout prioritizing visual symmetry and effortless channel navigation."], "tags": ["aesthetic", "pfps", "icons", "banners", "monochrome", "minimal", "clean", "moodboard"], "channels": [["#・welcome", "#・rules", "#・roles", "#・lounge", "#・icons-pfps", "#・banners", "#・inspo", "#・partners", "🔊・atelier", "🔊・quiet"], ["#info", "#guide", "#main-chat", "#matching-pfps", "#layouts", "#selfies", "#requests", "🔊 café", "🔊 lofi-vc"]]}, {"name": "Gaming", "prefix": "gam", "adjs": ["Obsidian", "Vortex", "Phantom", "Apex", "Zero", "Rogue", "Titan", "Shadow", "Pulse", "Rift"], "nouns": ["Arena", "Arcade", "Outpost", "Vault"], "descs": ["All-platform gaming server with LFG matchmaking, clip showcases, patch notes, and squad VCs.", "Structured multiplayer hub engineered for daily queues, party finder threads, and stat bots.", "Built for PC, console, and mobile players with dedicated game roles and drop-in voice lobbies.", "Zero-bloat gamer hangout featuring stream alerts, screenshot walls, and tournament announcements."], "tags": ["gaming", "lfg", "clips", "squads", "multiplayer", "voice", "pc", "mobile"], "channels": [["#welcome", "#rules", "#patch-notes", "#general", "#lfg-squads", "#clips-highlights", "#loadouts", "#bot-games", "🔊 Duo Queue", "🔊 5-Stack", "🔊 Chill VC"], ["#verify", "#roles", "#lobby-chat", "#team-finder", "#screenshots", "#free-games", "🔊 Match 01", "🔊 Match 02", "🔊 AFK"]]}, {"name": "Esports", "prefix": "esp", "adjs": ["Valkyrie", "Syndicate", "Dominion", "Clutch", "Dynasty", "Sovereign", "Vanguard", "Eclipse", "Spectre", "Prime"], "nouns": ["Org", "Division", "Circuit", "Roster"], "descs": ["Pro-grade esports organization layout with tryout tickets, scrim blocks, and private roster rooms.", "Engineered for competitive clans featuring bracket feeds, coach booths, and sponsor showcases.", "Streamlined team ops structure with applicant screening, match results, and locked scrim VCs.", "Built for tournament hosts and competitive orgs with referee desks and live broadcast stages."], "tags": ["esports", "clan", "scrims", "tryouts", "tournaments", "competitive", "roster", "vod"], "channels": [["#announcements", "#roster", "#match-results", "#tryout-info", "#scrim-finder", "#vod-review", "#community", "🔊 Team Alpha", "🔊 Team Bravo", "🔊 Coach Booth"], ["#rules", "#brackets", "#check-in", "#dispute-tickets", "#lfp-lft", "#highlights", "🔊 Stage VC", "🔊 Scrim 01"]]}, {"name": "Minimalist", "prefix": "min", "adjs": ["Zero", "Pure", "Plain", "Bare", "Clean", "Blank", "Mono", "True", "Core", "Flat"], "nouns": ["Space", "Grid", "Node", "Base"], "descs": ["Ultra-stripped server template with under 15 channels so nothing ever feels dead or crowded.", "Swiss-inspired minimal layout using single-word lowercase channels and strict visual hierarchy.", "Designed for speed and clarity—zero spam categories, clean permissions, and instant readability.", "Compact everyday server ideal for personal hubs, private squads, or lightweight brand communities."], "tags": ["minimalist", "clean", "simple", "compact", "lowercase", "modern", "fast", "sleek"], "channels": [["#info", "#rules", "#chat", "#media", "#links", "#bots", "🔊 voice-1", "🔊 voice-2"], ["#index", "#updates", "#general", "#threads", "#archive", "🔊 lounge", "🔊 focus"]]}, {"name": "Dark & Noir", "prefix": "noi", "adjs": ["Nocturne", "Abyss", "Cinder", "Raven", "Ash", "Onyx", "Eclipse", "Shadow", "Obsidian", "Void"], "nouns": ["Sanctum", "Chamber", "District", "Club"], "descs": ["Moody black-and-white noir hangout tailored for late-night chatters, dark aesthetics, and stealthy vibes.", "Gothic-minimal monochrome layout featuring shadowed dividers, grayscale role palettes, and nocturnal VCs.", "Built for dark-theme purists who want an edgy, sleek server without neon clutter.", "Atmospheric midnight lounge with confession boards, dark media feeds, and private voice chambers."], "tags": ["noir", "dark", "goth", "edgy", "void", "midnight", "black", "monochrome"], "channels": [["#entrance", "#laws", "#signals", "#the-void", "#midnight-chat", "#dark-media", "#confessions", "🔊 Abyss VC", "🔊 Whisper Room"], ["#dossier", "#roles", "#lounge", "#noir-art", "#music-dark", "#bot-pit", "🔊 After Hours", "🔊 Silence"]]}, {"name": "Anime & Manga", "prefix": "ani", "adjs": ["Kuro", "Shiro", "Kitsune", "Ronin", "Akira", "Yoru", "Tsuki", "Shibuya", "Kyoto", "Mirai"], "nouns": ["Dojo", "Shrine", "Cafe", "District"], "descs": ["Anime and manga hub with spoiler-tagged episode threads, seasonal charts, and Mudae/Karuta arenas.", "Organized otaku community featuring watch-party stages, manga recommendations, and character debates.", "Built for anime fans with clean spoiler isolation, AMV drops, and reaction-role genre pings.", "Monochrome manga-panel inspired server for weekly chapter discussions and late-night binge VCs."], "tags": ["anime", "manga", "otaku", "mudae", "karuta", "watchparty", "seasonal", "spoilers"], "channels": [["#welcome", "#rules", "#seasonal-news", "#general", "#anime-talk", "#manga-spoilers", "#amv-edits", "#mudae-rolls", "🔊 Watch Party", "🔊 Anime Radio"], ["#info", "#roles", "#chat", "#recommendations", "#character-debates", "#fan-art", "🔊 Episode Stream", "🔊 Manga Lounge"]]}, {"name": "Art & Design", "prefix": "art", "adjs": ["Inkwell", "Canvas", "Sketch", "Studio", "Draft", "Vector", "Brush", "Form", "Frame", "Type"], "nouns": ["Atelier", "Gallery", "Foundry", "Guild"], "descs": ["Creative workspace for illustrators, UI/UX designers, and 3D artists with critique forums and portfolios.", "Built for visual creators featuring commission boards, weekly prompts, asset swaps, and live draw VCs.", "Clean gallery server separating finished works, work-in-progress feedback, and typography resources.", "Structured design collective ideal for Figma reviews, branding showcases, and freelance networking."], "tags": ["art", "design", "uiux", "drawing", "commissions", "portfolio", "critique", "3d"], "channels": [["#welcome", "#rules", "#weekly-prompt", "#general", "#finished-art", "#wip-critique", "#commissions", "#resources", "🔊 Draw & Chill", "🔊 Design Review"], ["#info", "#roles", "#showcase", "#ui-ux", "#3d-blender", "#typography", "#client-board", "🔊 Studio VC"]]}, {"name": "Music & Lo-Fi", "prefix": "mus", "adjs": ["LoFi", "Stereo", "Reverb", "Synth", "Tempo", "Chord", "Analog", "Static", "Bassline", "Cadence"], "nouns": ["Radio", "Sessions", "FM", "Studio"], "descs": ["Music lovers and producer hub with feedback queues, stem exchanges, and 24/7 lo-fi voice stations.", "Chill listening room featuring album-of-the-week threads, Spotify blends, and playlist drops.", "Built for beatmakers and vocalists with DAW help channels, sample packs, and beat-battle stages.", "Nocturnal audio lounge organizing genre chats, concert alerts, and high-bitrate listening rooms."], "tags": ["music", "lofi", "beats", "producers", "spotify", "playlists", "radio", "audio"], "channels": [["#welcome", "#rules", "#album-of-week", "#general", "#playlists", "#share-tracks", "#feedback-queue", "#samples", "🔊 24/7 Lo-Fi", "🔊 Listening Party"], ["#info", "#roles", "#hiphop-rnb", "#indie-rock", "#electronic", "#daw-help", "🔊 Beat Studio", "🔊 Late Vinyl"]]}, {"name": "Study & Focus", "prefix": "stu", "adjs": ["Scholar", "Focus", "Pomodoro", "Library", "Index", "Archive", "Thesis", "Quiet", "Campus", "Desk"], "nouns": ["Hall", "Room", "Academy", "Desk"], "descs": ["Distraction-free study server with Pomodoro voice rooms, daily accountability logs, and note vaults.", "Built for high school, college, and exam prep students with subject-specific Q&A forums.", "Clean productivity layout featuring silent cam/screenshare rooms, timer bots, and goal streaks.", "Academic community engineered to keep members focused with strict anti-spam rules and study buddies."], "tags": ["study", "pomodoro", "focus", "school", "exams", "notes", "productivity", "accountability"], "channels": [["#start-here", "#rules", "#daily-goals", "#general", "#math-science", "#humanities", "#notes-vault", "#accountability", "🔊 Pomodoro 50/10", "🔊 Silent Cam Study"], ["#info", "#roles", "#study-buddies", "#homework-help", "#exam-prep", "#break-room", "🔊 Deep Focus", "🔊 Lo-Fi Desk"]]}, {"name": "Coding & Dev", "prefix": "dev", "adjs": ["Kernel", "Syntax", "Terminal", "Binary", "Stack", "Lambda", "Compile", "Shell", "Script", "Byte"], "nouns": ["Lab", "Workspace", "Foundry", "Collective"], "descs": ["Software engineering server with code-review forums, GitHub webhooks, showcase threads, and debugging help.", "Built for Python, TypeScript, Rust, and web developers with language roles and project collab channels.", "Clean developer workspace featuring open-source feeds, DevOps help desks, and pair-programming VCs.", "Technical community layout designed for hackathon teams, indie hackers, and bot developers."], "tags": ["coding", "python", "typescript", "webdev", "github", "opensource", "programming", "dev"], "channels": [["#readme", "#rules", "#announcements", "#dev-chat", "#code-help", "#showcase", "#github-feed", "#resources", "🔊 Pair Coding", "🔊 Rubber Duck VC"], ["#info", "#tech-roles", "#python-js", "#web-frontend", "#backend-db", "#linux-termux", "#job-collabs", "🔊 Debug Room"]]}, {"name": "Bot Support", "prefix": "sup", "adjs": ["Status", "Service", "Relay", "Signal", "Direct", "Core", "Cloud", "Bridge", "Trust", "Ops"], "nouns": ["Support", "Helpdesk", "Portal", "HQ"], "descs": ["Official Discord bot support server with live status feeds, command changelogs, FAQ, and tickets.", "Built for bot developers featuring bug-report forums, feature voting, beta testing, and staff ops.", "Clean SaaS and app helpdesk engineered to minimize repeat questions via pinned guides and search.", "Production-ready support layout with uptime alerts, verified helper roles, and private escalation rooms."], "tags": ["support", "bot", "tickets", "status", "changelog", "bugs", "faq", "helpdesk"], "channels": [["#welcome", "#rules", "#status-uptime", "#changelog", "#faq", "#open-ticket", "#bug-reports", "#suggestions", "#bot-testing", "🔊 Staff Support"], ["#start-here", "#docs-links", "#community-help", "#feature-votes", "#beta-testers", "#general", "🔊 Office Hours"]]}, {"name": "Content & Stream", "prefix": "str", "adjs": ["Broadcast", "Live", "Frame", "Cinema", "Spotlight", "Reel", "Stage", "Mic", "Lens", "Feed"], "nouns": ["HQ", "Network", "Studio", "Crew"], "descs": ["Tailored for YouTubers, Twitch streamers, and TikTok creators with go-live alerts and subscriber lounges.", "Creator community hub featuring video ideas, stream clip submissions, fan art, and live stage events.", "Complete broadcast server with editor recruitment, thumbnail critiques, sponsor info, and VIP perks.", "Clean fan-club architecture designed to grow audience engagement between uploads and livestreams."], "tags": ["youtube", "twitch", "streaming", "creator", "clips", "vip", "subscribers", "events"], "channels": [["#welcome", "#rules", "#go-live-alerts", "#uploads", "#general", "#video-ideas", "#stream-clips", "#sub-lounge", "🔊 Community Games", "🔊 Live Stage"], ["#announcements", "#socials", "#chat", "#memes-for-stream", "#fan-art", "#thumbnails", "🔊 Viewer VC", "🔊 VIP Room"]]}, {"name": "Roleplay", "prefix": "rp", "adjs": ["Aether", "Chronicle", "Hollow", "Astral", "Eldritch", "Mythos", "Valhalla", "Arcane", "Omen", "Crown"], "nouns": ["Realm", "Kingdom", "Chronicles", "City"], "descs": ["Immersive text roleplay world with lore codex, OC templates, Tupperbox setup, and multi-zone scenes.", "Organized fantasy, urban, or sci-fi RP server separating out-of-character chat from clean narrative rooms.", "Built for long-form storytellers featuring faction territories, event arcs, dice rollers, and rosters.", "Complete tabletop & Discord RP architecture with GM announcements, world maps, and private plot threads."], "tags": ["roleplay", "rp", "lore", "oc", "fantasy", "tupperbox", "dnd", "story"], "channels": [["#lore-codex", "#rules", "#oc-template", "#approved-ocs", "#ooc-chat", "#plot-requests", "#central-plaza", "#the-tavern", "#wilderness", "🔊 Session Table"], ["#world-map", "#factions", "#character-sheets", "#general-ooc", "#district-01", "#district-02", "#dice-rolls", "🔊 Tabletop VC"]]}, {"name": "Minecraft & SMP", "prefix": "mc", "adjs": ["Bedrock", "Redstone", "Nether", "Obsidian", "Chunk", "Voxel", "Pixel", "Biome", "Ender", "Block"], "nouns": ["SMP", "Realm", "Network", "Craft"], "descs": ["Complete Minecraft SMP server layout with server IP info, whitelist applications, dynmap, and coords.", "Built for survival, lifesteal, and modded networks with trade boards, build showcases, and grief tickets.", "Organized server hub separating Java/Bedrock support, plugin updates, faction diplomacy, and clan VCs.", "Community SMP architecture featuring seed info, shopping district threads, and proximity-chat VC rooms."], "tags": ["minecraft", "smp", "java", "bedrock", "survival", "lifesteal", "builds", "whitelist"], "channels": [["#server-ip", "#rules", "#announcements", "#whitelist-apply", "#general", "#builds-showcase", "#trading-post", "#coords-log", "🔊 Proximity VC", "🔊 Mining Squad"], ["#status", "#modpack-info", "#factions", "#bug-reports", "#support-tickets", "#screenshots", "🔊 Team Red", "🔊 Team Blue"]]}, {"name": "FPS & Competitive", "prefix": "fps", "adjs": ["Recoil", "Crosshair", "Headshot", "Tactical", "Flick", "Strafe", "Brim", "Clutch", "Aimer", "Zero"], "nouns": ["Lobby", "HQ", "Circuit", "Bunker"], "descs": ["Built for Valorant, CS2, Apex, and Warzone grinders with rank roles, crosshair codes, and 5-stack VCs.", "Tactical shooter hub featuring sensitivity configs, aim-trainer scores, VOD coaching, and LFG queues.", "High-tempo competitive server with custom 10-man queue channels, clip drops, and rank leaderboards.", "Clean FPS community layout tuned for instant duo/trio matching and zero-distraction comms."], "tags": ["fps", "valorant", "cs2", "apex", "ranked", "crosshairs", "lfg", "aim"], "channels": [["#welcome", "#rules", "#rank-roles", "#general", "#lfg-ranked", "#crosshairs-cfg", "#ace-clips", "#10-mans", "🔊 Duo VC", "🔊 5-Stack A", "🔊 5-Stack B"], ["#patch-notes", "#aim-routines", "#vod-tips", "#chat", "#match-history", "🔊 Ranked 01", "🔊 Ranked 02"]]}, {"name": "Memes & Chaos", "prefix": "mem", "adjs": ["Cursed", "Glitch", "Static", "Brainrot", "Shitpost", "Pixel", "Turbo", "Hyper", "Goofy", "Random"], "nouns": ["Vault", "Bunker", "Factory", "Zone"], "descs": ["High-energy meme and shitpost hub with starboard halls of fame, Dank Memer arenas, and soundboard VCs.", "Chaotic-yet-moderated hangout built for daily laughs, caption contests, viral reels, and bot minigames.", "Structured comedy server keeping media spam separated from general chat so memes stay easy to browse.", "Fun social server loaded with counting games, polls, reaction walls, and unhinged late-night VCs."], "tags": ["memes", "funny", "shitpost", "starboard", "dankmemer", "minigames", "chaos", "reels"], "channels": [["#welcome", "#rules", "#hall-of-fame", "#general", "#memes", "#video-memes", "#counting", "#dank-memer", "🔊 Soundboard VC", "🔊 Chaos Room"], ["#info", "#roles", "#chat", "#cursed-images", "#polls-daily", "#bot-arena", "🔊 Late Laughs", "🔊 Gaming Memes"]]}, {"name": "Hangout & VC", "prefix": "vc", "adjs": ["Echo", "Nightcall", "Lobby", "Afterhours", "Crosstalk", "Wave", "Open", "Social", "Pulse", "Circle"], "nouns": ["Lounge", "Club", "Room", "Hub"], "descs": ["Voice-first social server built around Join-to-Create VCs, cam rooms, karaoke nights, and active text.", "Designed for people who live in voice calls—with dedicated no-mic chat, music bots, and activity rooms.", "Clean hangout hub with 2-person, 4-person, and open group voice channels plus quick icebreaker prompts.", "Active VC community featuring game-night stages, sleep-call rooms, and friendly greeter roles."], "tags": ["vc", "voice", "hangout", "active", "karaoke", "social", "join2create", "calls"], "channels": [["#welcome", "#rules", "#roles", "#general", "#no-mic-chat", "#vc-pings", "#selfies", "🔊 Join to Create", "🔊 Open Lounge", "🔊 Duo Room", "🔊 Karaoke Stage"], ["#info", "#events", "#chat", "#music-queue", "#media", "🔊 VC 01 (4 max)", "🔊 VC 02 (8 max)", "🔊 Sleep Call"]]}, {"name": "Editing & VFX", "prefix": "vfx", "adjs": ["Keyframe", "Render", "Velocity", "Motion", "Shader", "Spline", "Cut", "Graph", "Preset", "Frame"], "nouns": ["Lab", "Studio", "Suite", "Collective"], "descs": ["Video editing and VFX community for After Effects, CapCut, Premiere, and Alight Motion creators.", "Packed with preset drops, twixtor clips, overlay packs, project-file exchanges, and edit critiques.", "Built for AMV, velocity, and montage editors with MEP recruitment, sound effects, and render help.", "Sleek monochrome editing hub organizing software help, plugin links, and weekly edit battles."], "tags": ["editing", "vfx", "aftereffects", "capcut", "amv", "presets", "overlays", "montage"], "channels": [["#welcome", "#rules", "#edit-battles", "#general", "#post-edits", "#feedback", "#presets-pf", "#overlays-sfx", "#ae-capcut-help", "🔊 Edit Stream", "🔊 Render VC"], ["#info", "#roles", "#mep-collabs", "#clips-scenepacks", "#plugins", "#tutorials", "🔊 Critique Room"]]}, {"name": "Photography", "prefix": "pho", "adjs": ["Aperture", "Shutter", "Monochrome", "Film", "Grain", "Focus", "ISO", "Kodak", "Leica", "Prism"], "nouns": ["Darkroom", "Gallery", "Club", "Archive"], "descs": ["Curated photography community for street, portrait, mobile, and film photographers sharing raw & edited shots.", "Clean gallery server with Lightroom preset swaps, gear advice, weekly photo challenges, and critiques.", "Minimalist black-and-white photo hub built to make visual showcases stand out without UI noise.", "Dedicated camera-craft space separating film photography, phoneography, astrophotography, and editing tips."], "tags": ["photography", "camera", "street", "film", "lightroom", "portraits", "gallery", "mobile"], "channels": [["#welcome", "#rules", "#weekly-theme", "#general", "#street-urban", "#portraits", "#nature-astro", "#mobile-shots", "#gear-talk", "🔊 Photo Critique"], ["#info", "#roles", "#film-35mm", "#before-after", "#presets-luts", "#critique-forum", "🔊 Darkroom VC"]]}, {"name": "Writing & Books", "prefix": "wri", "adjs": ["Quill", "Chapter", "Folio", "Manuscript", "Prose", "Ink", "Verse", "Novella", "Page", "Script"], "nouns": ["Library", "Circle", "Society", "Archive"], "descs": ["Quiet sanctuary for authors, poets, and avid readers with beta-reader swaps and writing sprint rooms.", "Organized literary hub featuring book-club schedules, worldbuilding forums, and daily word-count logs.", "Built for fiction writers and screenwriters seeking constructive feedback and distraction-free sprints.", "Editorial monochrome book server with genre shelves, spoiler threads, and quote archives."], "tags": ["writing", "books", "reading", "poetry", "authors", "bookclub", "sprints", "literature"], "channels": [["#welcome", "#rules", "#book-of-month", "#general", "#writing-sprints", "#snippets-poetry", "#beta-readers", "#worldbuilding", "🔊 Silent Sprints", "🔊 Book Club VC"], ["#info", "#genres", "#currently-reading", "#book-reviews", "#quotes", "#prompts", "🔊 Reading Lounge"]]}, {"name": "Crypto & Trading", "prefix": "trd", "adjs": ["Ledger", "Candle", "Alpha", "Liquidity", "Block", "Vault", "Delta", "Signal", "Chain", "Quant"], "nouns": ["Desk", "Terminal", "Syndicate", "Floor"], "descs": ["Market research and trading floor for stocks, forex, and crypto with chart analysis and news webhooks.", "Structured finance hub separating macro updates, technical analysis, watchlist alerts, and risk guides.", "Built for disciplined traders featuring trade journals, education libraries, and live market-open VCs.", "Clean institutional-style black-and-white layout with strict anti-scam verification and verified analyst feeds."], "tags": ["trading", "crypto", "stocks", "charts", "finance", "web3", "markets", "alerts"], "channels": [["#welcome", "#disclaimer", "#market-news", "#general", "#chart-analysis", "#crypto-spot", "#stocks-options", "#trade-journal", "🔊 Market Open", "🔊 Chart Review"], ["#verify", "#alerts", "#macro-watch", "#education", "#resources", "#bot-tickers", "🔊 Trading Desk"]]}, {"name": "Business & Agency", "prefix": "biz", "adjs": ["Studio", "Venture", "Founder", "Agency", "Executive", "Board", "Capital", "Scale", "Client", "Direct"], "nouns": ["HQ", "Workspace", "Group", "Suite"], "descs": ["Client-ready agency and startup workspace with project channels, onboarding guides, and standup rooms.", "Built for freelancers, SaaS founders, and remote teams managing deliverables, invoices, and sprints.", "Clean corporate-minimal architecture separating public inquiries, internal ops, and client portals.", "High-trust business server designed for networking, case studies, hiring boards, and executive calls."], "tags": ["business", "agency", "startup", "freelance", "clients", "remote", "team", "saas"], "channels": [["#welcome", "#company-info", "#announcements", "#general", "#client-inquiries", "#case-studies", "#hiring", "#internal-ops", "🔊 Boardroom", "🔊 Client Call"], ["#onboarding", "#roadmap", "#standups", "#design-ops", "#dev-ops", "#resources", "🔊 Standup VC"]]}, {"name": "Fitness & Gym", "prefix": "fit", "adjs": ["Iron", "Barbell", "Kinetic", "Endure", "Apex", "Pulse", "Grit", "Tempo", "Prime", "Lift"], "nouns": ["Club", "House", "Gym", "Collective"], "descs": ["Accountability-focused fitness server for lifters, runners, and calisthenics athletes tracking PRs.", "Clean training hub featuring form-check forums, workout splits, high-protein recipes, and progress logs.", "Built for disciplined gym communities with weekly challenges, macro calculators, and habit check-ins.", "No-excuses monochrome training layout supporting strength, hypertrophy, combat sports, and recovery."], "tags": ["fitness", "gym", "workout", "lifting", "calisthenics", "nutrition", "prs", "health"], "channels": [["#welcome", "#rules", "#daily-checkin", "#general", "#pr-log", "#form-check", "#workout-splits", "#nutrition-meals", "🔊 Gym Talk", "🔊 Running Club"], ["#info", "#goals", "#progress-pics", "#calisthenics", "#cardio-endurance", "#supplements", "🔊 Accountability VC"]]}, {"name": "Fashion & Streetwear", "prefix": "fsh", "adjs": ["Archive", "Runway", "Denim", "Selvedge", "Noir", "Atelier", "Thread", "Couture", "Drop", "Monolith"], "nouns": ["House", "Archive", "Club", "District"], "descs": ["High-fashion and streetwear community for outfit checks, sneaker drops, archive pieces, and legit checks.", "Editorial black-and-white layout built for lookbooks, thrift finds, brand discussions, and buy/sell/trade.", "Curated style hub separating streetwear, techwear, avant-garde fashion, and weekly fit battles.", "Sleek wardrobe community with drop calendars, sizing guides, and verified marketplace rules."], "tags": ["fashion", "streetwear", "outfits", "sneakers", "archive", "thrift", "style", "drops"], "channels": [["#welcome", "#rules", "#drop-calendar", "#general", "#fit-checks", "#sneakers", "#archive-thrift", "#legit-checks", "#buy-sell-trade", "🔊 Style Lounge"], ["#info", "#roles", "#lookbooks", "#techwear", "#accessories", "#sizing-help", "🔊 Drop Watch"]]}, {"name": "Tech & Hardware", "prefix": "tch", "adjs": ["Silicon", "Circuit", "Chassis", "Overclock", "Keycap", "Switch", "Pixel", "Optic", "Rig", "Core"], "nouns": ["Bench", "Lab", "Garage", "Hub"], "descs": ["Hardware enthusiast server for PC builds, custom mechanical keyboards, desk setups, and Linux rigs.", "Structured tech hub with part-picker advice, troubleshooting forums, deal alerts, and setup wars.", "Built for gadget lovers covering smartphones, audio gear, homelabs, and GPU benchmarks.", "Clean diagnostic layout making it fast to post specs, compare peripherals, and debug hardware issues."], "tags": ["tech", "pcbuilds", "keyboards", "setups", "hardware", "linux", "gadgets", "audio"], "channels": [["#welcome", "#rules", "#tech-news", "#general", "#setup-showcase", "#pc-build-help", "#keyboards-mice", "#phones-mobile", "#troubleshooting", "🔊 Build Stream"], ["#info", "#roles", "#homelab-servers", "#deals-drops", "#benchmarks", "#audio-iems", "🔊 Tech Desk"]]}, {"name": "Dating & Social", "prefix": "soc", "adjs": ["Match", "Velvet", "Midnight", "Spark", "Pulse", "Aura", "Clover", "Halo", "Charm", "Starlight"], "nouns": ["Lounge", "Club", "Social", "Parlor"], "descs": ["Moderated social & matchmaking server with verified intros, selfie walls, and icebreaker prompts.", "Clean social layout featuring reaction-role profiles, compatibility games, speed-chat VCs, and safety logs.", "Built for making genuine friends and connections with strict verification, role tags, and active events.", "Warm, organized social hub with question-of-the-day threads, confessions, and cozy duo voice rooms."], "tags": ["social", "friends", "intros", "matchmaking", "selfies", "events", "verified", "chat"], "channels": [["#welcome", "#rules", "#verify", "#profile-roles", "#introductions", "#general", "#selfies", "#qotd", "#confessions", "🔊 Social Lounge", "🔊 Duo Chat"], ["#info", "#safety-guide", "#chat", "#match-games", "#events", "#media", "🔊 Speed Friending", "🔊 Late Call"]]}];
-    const BASE_CATEGORIES = CATEGORY_SPECS.map((c) => c.name);
-
-    function buildCatalog() {
-      const creators = [
-        'Sable Official', '7 </>', 'kuro.dev', 'noir.ui', 'achyyuth', 'mira.design',
-        'zenith', 'vortex.gg', 'ash.sys', 'velvet', 'ryu.exe', 'lumen',
-        'cipher', 'kaizen', 'solstice', 'echo.wav', 'slate.io', 'nyx'
-      ];
-
-      const list = [];
-      let idx = 0;
-
-      for (const s of CATEGORY_SPECS) {
-        for (let k = 0; k < 20; k++) {
-          const a = (k * 3) % s.adjs.length;
-          const n = (k + Math.floor(k / s.adjs.length)) % s.nouns.length;
-
-          idx++;
-          const numStr = String(k + 1).padStart(2, '0');
-          const name = `${s.adjs[a]} ${s.nouns[n]}`;
-          const code = `sbl-${s.prefix}-${numStr}`;
-          const desc = s.descs[(a + n) % s.descs.length];
-          const chCount = 12 + ((idx * 7 + a * 3) % 42);
-          const roleCount = 8 + ((idx * 5 + n * 2) % 28);
-
-          const tagSet = [];
-          for (let t = 0; t < 4; t++) {
-            tagSet.push(s.tags[(a + n + t * 2) % s.tags.length]);
-          }
-
-          const baseChannels = s.channels[(a + n) % s.channels.length];
-          const isOfficial = k < 2;
-          const creatorName = isOfficial ? 'Sable Official' : creators[(idx * 3 + a) % creators.length];
-          const dateMs = Date.UTC(2026, 0, 1) + idx * 3600 * 1000 * 9;
-
-          list.push({
-            id: `catalog-${idx}`,
-            code,
-            name,
-            category: s.name,
-            description: desc,
-            tags: [...new Set(tagSet)].join(', '),
-            channels_count: chCount,
-            roles_count: roleCount,
-            preview_channels: baseChannels,
-            creator_id: null,
-            creator_name: creatorName,
-            creator_avatar: null,
-            official: isOfficial,
-            catalog: true,
-            rank: isOfficial ? 1000 - k : 600 - ((idx * 19) % 600),
-            created_at: new Date(dateMs).toISOString()
-          });
-        }
-      }
-
-      return list;
-    }
-
-    const CATALOG_TEMPLATES = buildCatalog();
+    // ===== 34 CATEGORIES & 63 LIVE-VERIFIED REAL DISCORD.NEW TEMPLATES =====
+    const ALL_TOPICS = ["gaming", "community", "chill", "friends", "aesthetic", "ascii & symbols", "indie", "minimalist", "dark & noir", "french class", "school & study", "anime & manga", "roleplay", "minecraft", "roblox", "fivem & gta rp", "esports & clan", "coding & dev", "bot support", "streamer & yt", "music & radio", "art & gfx", "vfx & editing", "photography", "writing & books", "memes & bots", "crypto & trading", "business & ads", "fitness & gym", "d&d & fantasy", "social & dating", "languages", "cafe & cozy", "indian hangout"];
+    const CURATED_TEMPLATES = [{"code": "r2uhQjNFKYHA", "name": "Simple Server Template", "icon": "◻", "verified": true, "language": "English", "topics": ["community", "gaming", "esports & clan"], "uses": 250000, "baseStars": 2500, "creator": "srnyx", "description": "The #1 all-purpose Discord server template. Clean, organized, and easy to customize for any community, gaming group, or clan.", "channels_count": 21, "roles_count": 21, "categories": [{"name": "INFO", "channels": ["#read-channel-topic", "#📜rules", "#❔information", "#🆘support", "#📢announcements"]}, {"name": "COMMUNITY", "channels": ["#general", "#media", "#bot-commands", "🔊 General VC"]}], "roles": [{"name": "Owner", "color": "#ffffff"}, {"name": "Admin", "color": "#e74c3c"}, {"name": "Moderator", "color": "#3498db"}, {"name": "Member", "color": "#a1a1aa"}]}, {"code": "HnqY8F9hDxgC", "name": "MODELO pt-BR", "icon": "★", "verified": true, "language": "Português", "topics": ["community", "gaming", "coding & dev", "bot support", "languages"], "uses": 188000, "baseStars": 1600, "creator": "Fabricio", "description": "Esse modelo é uma base completa para o seu servidor em português, com canais organizados e cargos prontos para adaptar.", "channels_count": 34, "roles_count": 140, "categories": [{"name": "INÍCIO", "channels": ["#avisos", "#regras", "#bem-vindo", "#cargos"]}, {"name": "GERAL", "channels": ["#chat-geral", "#mídia", "#comandos", "🔊 Call Geral"]}], "roles": [{"name": "Fundador", "color": "#ffffff"}, {"name": "Admin", "color": "#e74c3c"}, {"name": "Mod", "color": "#3498db"}, {"name": "Membro", "color": "#a1a1aa"}]}, {"code": "Tha94ebKmwEX", "name": "Advanced Support Server", "icon": "◈", "verified": true, "language": "English", "topics": ["bot support", "coding & dev", "community", "school & study"], "uses": 154000, "baseStars": 1200, "creator": "Verified Community", "description": "A complete, modern, feature-rich support server with bot-status, changelog, GitHub feeds, tickets, and community channels.", "channels_count": 28, "roles_count": 12, "categories": [{"name": "INFORMATION", "channels": ["#📑・information", "#🔔・announcements", "#📜・changelog", "#📡・bot-status", "#🔗・github-feeds"]}, {"name": "SUPPORT", "channels": ["#🎫・tickets", "#💬・general", "🔊 Support VC"]}], "roles": [{"name": "Developer", "color": "#ffffff"}, {"name": "Support", "color": "#2ecc71"}, {"name": "Member", "color": "#a1a1aa"}]}, {"code": "KVayW7WhJuYj", "name": "Gaming Community & Music Hub", "icon": "⬡", "verified": true, "language": "English", "topics": ["gaming", "community", "music & radio", "ascii & symbols"], "uses": 72000, "baseStars": 1100, "creator": "Verified Community", "description": "Popular gaming and music server featuring bracketed channel formatting, level-up alerts, tickets, private VCs, and dedicated music rooms.", "channels_count": 26, "roles_count": 26, "categories": [{"name": "INFO", "channels": ["#〔📌〕announcements", "#〔📊〕welcome", "#〔🆙〕level-up", "#〔📄〕rules", "#〔🎉〕giveaway", "#〔🎫〕tickets"]}, {"name": "VOICE & MUSIC", "channels": ["#〔🎶〕music", "🔊 〔🔊〕Public #1", "🔊 〔🔐〕Private", "🔊 〔🎶〕Music #1"]}], "roles": [{"name": "Owner", "color": "#ffffff"}, {"name": "Admin", "color": "#e74c3c"}, {"name": "Member", "color": "#a1a1aa"}]}, {"code": "cj4a8bwkV2qS", "name": "Simple Server for Friends", "icon": "◎", "verified": true, "language": "English", "topics": ["friends", "chill", "community"], "uses": 47302, "baseStars": 640, "creator": "Verified Community", "description": "Clean, lightweight friend group server with announcements, rules, media, no-mic chat, gaming VCs, and music rooms.", "channels_count": 14, "roles_count": 5, "categories": [{"name": "TEXT", "channels": ["#📣︱announcements", "#📖︱rules", "#📫︱join―leave", "#💬︱general", "#🤖︱bot―commands", "#💨︱media", "#🔇︱no―mic"]}, {"name": "VOICE", "channels": ["🔊 🎤︱General", "🔊 🎮︱Gaming", "🔊 🎶︱Music", "🔊 💤︱AFK"]}], "roles": [{"name": "Owner", "color": "#ffffff"}, {"name": "Staff", "color": "#3498db"}, {"name": "Friend", "color": "#2ecc71"}, {"name": "Member", "color": "#a1a1aa"}]}, {"code": "DrSmxY3ZhMQB", "name": "Community Server Advanced (FR)", "icon": "🇫🇷", "verified": true, "language": "Français", "topics": ["community", "gaming", "languages"], "uses": 38000, "baseStars": 293, "creator": "Jonathan Bdlf", "description": "Serveur français complet pour la communauté et le gaming, avec rôles par réaction, salons vocaux, streaming et espace modération.", "channels_count": 63, "roles_count": 32, "categories": [{"name": "ACCUEIL", "channels": ["#😄-bienvenue", "#📜-règles", "#🔑-sélection-de-rôles", "#⚠-read-the-desc"]}, {"name": "VOCAUX & STAFF", "channels": ["🔊 🎥 Streaming", "🔊 🔥 Les potes", "🔊 🔴 Recording", "#🏛-prison"]}], "roles": [{"name": "Fondateur", "color": "#ffffff"}, {"name": "Staff", "color": "#e74c3c"}, {"name": "Membre", "color": "#a1a1aa"}]}, {"code": "WwE6cF9Bg2XZ", "name": "ALone V5.0 ChillZone", "icon": "☾", "verified": true, "language": "English", "topics": ["chill", "community", "gaming", "roleplay", "bot support"], "uses": 36000, "baseStars": 539, "creator": "ALone", "description": "Massive all-in-one ChillZone community template packed with 60 channels and 78 roles for hangouts, gaming, RP, and events.", "channels_count": 60, "roles_count": 78, "categories": [{"name": "CHILLZONE", "channels": ["#welcome", "#rules", "#general", "#media", "#bot-commands", "🔊 Chill Lounge"]}], "roles": [{"name": "Owner", "color": "#ffffff"}, {"name": "Admin", "color": "#e74c3c"}, {"name": "VIP", "color": "#f1c40f"}, {"name": "Member", "color": "#a1a1aa"}]}, {"code": "R2xY28n8grGZ", "name": "Multi-Game Friends Hub", "icon": "⌖", "verified": true, "language": "English", "topics": ["gaming", "friends", "community"], "uses": 23000, "baseStars": 457, "creator": "Извинитe", "description": "Huge multi-game server covering Dota 2, Dead by Daylight, PUBG, Apex, Fortnite, Rust, GTA V, and Tarkov with dedicated squad VCs.", "channels_count": 78, "roles_count": 9, "categories": [{"name": "START", "channels": ["#👋welcome", "#📂rules-verification", "#🎥streams", "#🎵music-bot-controls", "#📺movies-talk"]}, {"name": "GAME LOBBIES", "channels": ["#🌌dota-2-chat", "#👹dbd-chat", "#💎pubg-chat", "🔊 🌌Dota 2 party", "🔊 💎Squad"]}], "roles": [{"name": "Admin", "color": "#e74c3c"}, {"name": "Moderator", "color": "#3498db"}, {"name": "Gamer", "color": "#2ecc71"}]}, {"code": "8y9YjHf8heMp", "name": "Project X Comunidade", "icon": "✦", "verified": true, "language": "Português", "topics": ["community", "social & dating", "chill", "languages"], "uses": 18000, "baseStars": 182, "creator": "Project X", "description": "Servidor profissional em português para comunidades gerais, bate-papo, calls privadas e interação diária.", "channels_count": 61, "roles_count": 23, "categories": [{"name": "COMUNIDADE", "channels": ["#bem-vindo", "#regras", "#chat-geral", "🔊 Call Geral", "🔊 Privado"]}], "roles": [{"name": "Dono", "color": "#ffffff"}, {"name": "Staff", "color": "#e74c3c"}, {"name": "Membro", "color": "#a1a1aa"}]}, {"code": "yC7c8k8BSPzm", "name": "YouTube Creator Server", "icon": "▶", "verified": true, "language": "English", "topics": ["streamer & yt", "gaming", "community", "memes & bots", "esports & clan"], "uses": 17000, "baseStars": 237, "creator": "Verified Community", "description": "Ready-made YouTube creator server featuring styled giveaway channels, verification, community hangouts, and role tiers.", "channels_count": 36, "roles_count": 28, "categories": [{"name": "GIVEAWAYS & INFO", "channels": ["#🎄〣Giveaway-info", "#🎄〣Giveaway", "#🎄〣proof", "#乄│Verification"]}, {"name": "COMMUNITY", "channels": ["#general", "#uploads", "#memes", "🔊 Stream VC"]}], "roles": [{"name": "YouTuber", "color": "#e74c3c"}, {"name": "Mod", "color": "#3498db"}, {"name": "Subscriber", "color": "#a1a1aa"}]}, {"code": "hzwYCZ6r8rxH", "name": "Server Completo & Social BR", "icon": "♥", "verified": true, "language": "Português", "topics": ["social & dating", "community", "chill", "languages"], "uses": 12296, "baseStars": 310, "creator": "Comunidade BR", "description": "Servidor brasileiro completo com calls sociais, salas privadas numeradas, bate-papo e canais de interação.", "channels_count": 42, "roles_count": 30, "categories": [{"name": "SOCIAL & CALLS", "channels": ["#chat-geral", "🔊 》💕 Web namoro", "🔊 》🔒 Privado¹", "🔊 》🔒 Privado²"]}], "roles": [{"name": "Fundador", "color": "#ffffff"}, {"name": "Mod", "color": "#3498db"}, {"name": "Membro", "color": "#a1a1aa"}]}, {"code": "QbBpdssukNgE", "name": "Serveur Scolaire Complet (Collège/Lycée)", "icon": "📚", "verified": true, "language": "Français", "topics": ["french class", "school & study", "languages"], "uses": 4200, "baseStars": 195, "creator": "Edu FR", "description": "Un serveur français COMPLET pour professeurs et élèves de collège/lycée avec matières, devoirs, entraide et salles vocales de cours.", "channels_count": 32, "roles_count": 18, "categories": [{"name": "ADMINISTRATION", "channels": ["#règlement", "#annonces", "#rôles-classe"]}, {"name": "COURS & DEVOIRS", "channels": ["#français", "#maths", "#entraide-devoirs", "🔊 Salle de Cours"]}], "roles": [{"name": "Professeur", "color": "#e74c3c"}, {"name": "Délégué", "color": "#f1c40f"}, {"name": "Élève", "color": "#a1a1aa"}]}, {"code": "JGnDnycxMMAw", "name": "Serveur Classe 1.2 (French Class)", "icon": "🇫🇷", "verified": true, "language": "Français", "topics": ["french class", "school & study", "languages"], "uses": 2800, "baseStars": 145, "creator": "Classe FR", "description": "Serveur scolaire français prêt à l'emploi pour une classe — 27 salons organisés par matières, devoirs et révisions vocales.", "channels_count": 27, "roles_count": 14, "categories": [{"name": "CLASSE", "channels": ["#informations", "#emploi-du-temps", "#devoirs", "#révisions", "🔊 Groupe Travail"]}], "roles": [{"name": "Prof", "color": "#ffffff"}, {"name": "Admin", "color": "#3498db"}, {"name": "Élève", "color": "#a1a1aa"}]}, {"code": "mv723zHUBktr", "name": "Simple Classroom Template", "icon": "🎓", "verified": true, "language": "English", "topics": ["school & study", "french class", "bot support"], "uses": 19500, "baseStars": 410, "creator": "srnyx", "description": "#1 classroom layout for teachers and students with announcements, assignments, homework help, approval queue, and discussion VCs.", "channels_count": 12, "roles_count": 6, "categories": [{"name": "CLASSROOM INFO", "channels": ["#📜information", "#📢announcements", "#📅assignments", "#📚homework", "#🚨awaiting-approval"]}, {"name": "STUDENT DISCUSSION", "channels": ["#discussion", "#general-help", "#assignment-help", "#homework-help", "🔊 Discussion", "🔊 Homework Help"]}], "roles": [{"name": "🍎 Teacher", "color": "#e74c3c"}, {"name": "🎓 Student", "color": "#3498db"}]}, {"code": "byQFg6GFnsMJ", "name": "French Community & Dev", "icon": "🥖", "verified": true, "language": "Français", "topics": ["french class", "coding & dev", "community", "languages"], "uses": 1690, "baseStars": 160, "creator": "SyFizz_", "description": "Template communautaire et développeurs français avec annonces, GitHub updates, musique, vocaux privés et zone staff complète.", "channels_count": 29, "roles_count": 15, "categories": [{"name": "ANNONCES & DEV", "channels": ["#📰-annonce", "#🎭-partenaires", "#💻-youtubeurs", "#💾-github-updates", "#🎼-commandes"]}, {"name": "VOCAUX & STAFF", "channels": ["🔊 🎧-Musique", "🔊 Général #1", "🔊 Privé #1", "#🛑-général-staff"]}], "roles": [{"name": "♨️ Développeur", "color": "#e74c3c"}, {"name": "Ⓜ️ Modérateur", "color": "#3498db"}, {"name": "🌠 Builder", "color": "#f1c40f"}, {"name": "♻️ Helper", "color": "#2ecc71"}]}, {"code": "GbJpYFgumuFW", "name": "College Writing 101", "icon": "¶", "verified": false, "language": "English", "topics": ["writing & books", "school & study"], "uses": 870, "baseStars": 112, "creator": "Writing Faculty", "description": "Structured writing & literature server with course materials, prep channels, reflective writing prompts, and peer critique rooms.", "channels_count": 18, "roles_count": 8, "categories": [{"name": "WRITING 101", "channels": ["#🔗course-materials", "#📥course-prep", "#💡writing-prompts", "#peer-review", "🔊 Workshop VC"]}], "roles": [{"name": "Instructor", "color": "#ffffff"}, {"name": "Editor", "color": "#2ecc71"}, {"name": "Writer", "color": "#a1a1aa"}]}, {"code": "CUfwYnCsHsDk", "name": "brown/cafe aesthetic", "icon": "☕", "verified": true, "language": "English", "topics": ["cafe & cozy", "aesthetic", "ascii & symbols", "chill"], "uses": 9600, "baseStars": 388, "creator": "rae", "description": "Beloved brown/cafe aesthetic layout with delicate Unicode box-drawing (`╭`, `┊`, `╰`) and warm cozy symbol channels.", "channels_count": 24, "roles_count": 0, "categories": [{"name": "CAFE ENTRY", "channels": ["#╭・🤎︰welcome꒱꒱", "#┊୨📜୧︰rules꒱꒱", "#┊・📔︰guide", "#┊୨💭୧︰help꒱꒱", "#╰・🔑︰verify꒱꒱", "#╭・🥞︰you꒱꒱"]}], "roles": []}, {"code": "gJC8CKm9sY7C", "name": "cafe/bakery aesthetic", "icon": "🥐", "verified": true, "language": "English", "topics": ["cafe & cozy", "aesthetic", "ascii & symbols", "chill"], "uses": 1300, "baseStars": 221, "creator": "bakery.ui", "description": "Cute bakery-themed aesthetic server with consistent `︰꒰₊˚⊹` symbol dividers, chat rooms, aux channels, and partnership tabs.", "channels_count": 20, "roles_count": 18, "categories": [{"name": "BAKERY", "channels": ["#︰꒰₊˚⊹🥞﹕welc", "#︰꒰₊˚⊹🧇﹕mail", "#︰꒰₊˚⊹🥯﹕boost", "#︰꒰₊˚⊹🍮﹕abt", "#︰꒰₊˚⊹🍰﹕roles"]}, {"name": "LOUNGE & VC", "channels": ["#︰꒰₊˚⊹🥧﹕chat", "#︰꒰₊˚⊹🍰﹕aux", "🔊 ︰꒰₊˚⊹☕﹕001", "🔊 ︰꒰₊˚⊹🍮﹕002"]}], "roles": [{"name": "Owner", "color": "#ffffff"}, {"name": "Barista", "color": "#d4d4d8"}, {"name": "Guest", "color": "#a1a1aa"}]}, {"code": "rZvvMKhVKdkY", "name": "grunge aesthetic", "icon": "☠", "verified": true, "language": "English", "topics": ["indie", "aesthetic", "dark & noir", "chill"], "uses": 6400, "baseStars": 265, "creator": "rae", "description": "Edgy grunge & indie aesthetic layout crafted for alternative music fans, dark moodboards, and laid-back late-night chatters.", "channels_count": 26, "roles_count": 0, "categories": [{"name": "GRUNGE", "channels": ["#welcome", "#rules", "#roles", "#lounge", "#music", "#media", "🔊 vc-01"]}], "roles": []}, {"code": "XUMeK6NERjrp", "name": "pink & white aesthetic", "icon": "✧", "verified": true, "language": "English", "topics": ["aesthetic", "chill", "community"], "uses": 3100, "baseStars": 227, "creator": "rae", "description": "Soft pink & white minimalist aesthetic server with 20 tidy channels and 23 pastel color roles ready to clone.", "channels_count": 20, "roles_count": 23, "categories": [{"name": "SOFT AESTHETIC", "channels": ["#welcome", "#rules", "#roles", "#chat", "#media", "#bots", "🔊 lounge"]}], "roles": [{"name": "Owner", "color": "#ffffff"}, {"name": "Mod", "color": "#f472b6"}, {"name": "Member", "color": "#e4e4e7"}]}, {"code": "BeE8Gavx9Yxd", "name": "CHILL SERVER (Indian / Desi Hangout)", "icon": "𓍯", "verified": true, "language": "English", "topics": ["chill", "indian hangout", "ascii & symbols", "aesthetic", "community"], "uses": 3400, "baseStars": 325, "creator": "MANISH", "description": "Vibey hangout server with decorative Unicode channels, shayri, confessions, pfp/banner drops, giveaways, Lafda Central, and movie VCs.", "channels_count": 44, "roles_count": 32, "categories": [{"name": "INFO & GWYS", "channels": ["#۶ৎ﹒ rules", "#﹒ self﹒ role、ャ", "#˃ᴗ˂﹒ gwys﹑", "#﹒ events﹒ ⪩⪨"]}, {"name": "HANGOUT & FUN", "channels": ["#𓍯﹒ chat﹒ 𓂃", "#﹒ 𐙚﹒ shayri﹒", "#confession", "#boys﹒ pfp﹒ ৯", "🔊 • Lounge", "🔊 • Popcorn & Cinema"]}], "roles": [{"name": "Owner", "color": "#ffffff"}, {"name": "Staff", "color": "#3498db"}, {"name": "Booster", "color": "#f472b6"}, {"name": "Member", "color": "#a1a1aa"}]}, {"code": "9Wr6CsFAcSkG", "name": "Aesthetic ASCII Highly Updated", "icon": "♰", "verified": true, "language": "English", "topics": ["ascii & symbols", "aesthetic", "indian hangout", "gaming", "memes & bots"], "uses": 2800, "baseStars": 295, "creator": "Stay Away", "description": "Heavily stylized ASCII & Unicode server with `━━━━━☆` borders, custom weapon/symbol role headers, bot minigames (Dank/Anigame/Pokemon), and gaming VCs.", "channels_count": 58, "roles_count": 48, "categories": [{"name": "━━━━━☆🎗TEXT🎗☆━━━━━━", "channels": ["#⊹₊꒷︶verify︶", "#⋇⋆ᴄʜᴀᴛ⋆⋇", "#⋇⋆images⋆⋇", "#⋇⋆level-up⋆⋇"]}, {"name": "BOTS & GAMING", "channels": ["#🐸mrdank🐸", "#♦🃏♦anigame♦🃏♦", "#ꔫgaming-chatꔫ", "🔊 ⪼⋙⪢ ——♰—— ⪡⋘⪻"]}], "roles": [{"name": "▄︻デManager══━一", "color": "#ffffff"}, {"name": "▄︻デAdmin══━一", "color": "#e74c3c"}, {"name": "☯۝INDIAN۝☯", "color": "#f1c40f"}]}, {"code": "egztXS3wDFTG", "name": "NOIR Monochrome Server", "icon": "◆", "verified": true, "language": "English", "topics": ["dark & noir", "minimalist", "aesthetic", "community"], "uses": 1450, "baseStars": 280, "creator": "NOIR", "description": "Sleek dark noir community template designed for black-and-white lovers, midnight chats, and clean modern permissions.", "channels_count": 24, "roles_count": 18, "categories": [{"name": "NOIR", "channels": ["#welcome", "#rules", "#general", "#media", "🔊 Voice"]}], "roles": [{"name": "Admin", "color": "#ffffff"}, {"name": "Mod", "color": "#71717a"}, {"name": "Member", "color": "#52525b"}]}, {"code": "JwXkrmJQprkR", "name": "Minimal / Simple Server Template", "icon": "▪", "verified": true, "language": "English", "topics": ["minimalist", "community", "chill"], "uses": 2900, "baseStars": 240, "creator": "Minimalist", "description": "Zero-bloat minimal Discord server template with just the essential text and voice channels so nothing ever feels dead.", "channels_count": 14, "roles_count": 8, "categories": [{"name": "MINIMAL", "channels": ["#info", "#rules", "#general", "#media", "#bots", "🔊 Lounge"]}], "roles": [{"name": "Admin", "color": "#ffffff"}, {"name": "Member", "color": "#a1a1aa"}]}, {"code": "jpRTnCMPxNq2", "name": "Aesthetic Blue Server", "icon": "💎", "verified": false, "language": "English", "topics": ["aesthetic", "community", "friends"], "uses": 4100, "baseStars": 185, "creator": "discordtemplates.me", "description": "Clean blue-themed aesthetic Discord template built for friends, icons, and calm community chat.", "channels_count": 22, "roles_count": 16, "categories": [{"name": "BLUE AESTHETIC", "channels": ["#welcome", "#rules", "#roles", "#general", "#media", "🔊 Chill"]}], "roles": [{"name": "Owner", "color": "#60a5fa"}, {"name": "Member", "color": "#93c5fd"}]}, {"code": "RdmgD99u4bwp", "name": "Aesthetic Green Template", "icon": "🌿", "verified": false, "language": "English", "topics": ["aesthetic", "cafe & cozy", "community"], "uses": 3600, "baseStars": 172, "creator": "discordtemplates.me", "description": "Soft nature-green aesthetic server layout ideal for cozy hangouts, plant lovers, and relaxed community spaces.", "channels_count": 20, "roles_count": 14, "categories": [{"name": "GREEN LOUNGE", "channels": ["#welcome", "#rules", "#general", "#media", "🔊 Garden VC"]}], "roles": [{"name": "Owner", "color": "#4ade80"}, {"name": "Member", "color": "#86efac"}]}, {"code": "CDMfu8MMfXDm", "name": "Indie Game Discord Template", "icon": "▲", "verified": true, "language": "English", "topics": ["indie", "coding & dev", "gaming", "community"], "uses": 7400, "baseStars": 345, "creator": "KrisWB", "description": "Purpose-built for indie game developers and small studios with rules, role-grabber, wholesome chat, devlogs, and playtest feedback.", "channels_count": 24, "roles_count": 14, "categories": [{"name": "INDIE HUB", "channels": ["#📃rules", "#👋welcome", "#✋role-grabber", "#🤝introductions", "#🌞general", "#💖all-wholesome"]}], "roles": [{"name": "Indie Dev", "color": "#ffffff"}, {"name": "Playtester", "color": "#2ecc71"}, {"name": "Community", "color": "#a1a1aa"}]}, {"code": "96NQAJHee6FV", "name": "Game Studio & Developers", "icon": "</>", "verified": true, "language": "English", "topics": ["coding & dev", "indie", "gaming"], "uses": 2100, "baseStars": 188, "creator": "Studio Dev", "description": "Structured game studio and developer server with high-rank dev roles, build channels, and team collaboration rooms.", "channels_count": 28, "roles_count": 20, "categories": [{"name": "STUDIO", "channels": ["#announcements", "#devlogs", "#code-help", "#showcase", "🔊 Dev Room"]}], "roles": [{"name": "Developer", "color": "#ffffff"}, {"name": "Artist", "color": "#f1c40f"}, {"name": "Tester", "color": "#a1a1aa"}]}, {"code": "Pm3KrDpWYSA7", "name": "Radio & Music Lounge", "icon": "♫", "verified": true, "language": "English", "topics": ["music & radio", "chill", "indie", "community"], "uses": 1900, "baseStars": 210, "creator": "Radio FM", "description": "Built around music & live radio vibes—24/7 listening channels, playlist drops, song requests, and relaxed late-night chats.", "channels_count": 22, "roles_count": 14, "categories": [{"name": "RADIO", "channels": ["#welcome", "#playlists", "#song-requests", "#lounge", "🔊 Live Radio 24/7", "🔊 Chill FM"]}], "roles": [{"name": "DJ", "color": "#ffffff"}, {"name": "Listener", "color": "#a1a1aa"}]}, {"code": "z6Umn7VUZug6", "name": "GFX & Graphic Design Studio", "icon": "✎", "verified": true, "language": "English", "topics": ["art & gfx", "indie", "business & ads"], "uses": 2400, "baseStars": 175, "creator": "GFX Studio", "description": "Clean 17-channel graphic design & thumbnail commission server with portfolio showcases, order tickets, and designer roles.", "channels_count": 17, "roles_count": 19, "categories": [{"name": "GFX STUDIO", "channels": ["#portfolio", "#prices-info", "#order-ticket", "#resources", "#showcase", "🔊 Design VC"]}], "roles": [{"name": "Lead Designer", "color": "#ffffff"}, {"name": "GFX Artist", "color": "#3498db"}, {"name": "Client", "color": "#2ecc71"}]}, {"code": "KaPfyZgjERM4", "name": "Society VFX & Texture Lab", "icon": "❖", "verified": true, "language": "English", "topics": ["vfx & editing", "art & gfx", "coding & dev"], "uses": 1800, "baseStars": 162, "creator": "VFX Society", "description": "Dedicated VFX, 3D textures, and video editing studio featuring VFX Time voice rooms, Drawing Textures rooms, and asset sharing.", "channels_count": 26, "roles_count": 16, "categories": [{"name": "VFX LAB", "channels": ["#general", "#vfx-showcase", "#textures-assets", "🔊 🔊・General", "🔊 🧑‍🍳・VFX Time", "🔊 🧑‍🍳・Drawing Textures"]}], "roles": [{"name": "VFX Lead", "color": "#ffffff"}, {"name": "Editor", "color": "#3498db"}, {"name": "Member", "color": "#a1a1aa"}]}, {"code": "BnMaxx7eQ4uf", "name": "Eternal Ascension Art & Photography", "icon": "📷", "verified": false, "language": "English", "topics": ["photography", "art & gfx", "aesthetic"], "uses": 1150, "baseStars": 148, "creator": "Eternal", "description": "Creative community server featuring dedicated Art & Photography showcases, feedback rooms, and aesthetic channel formatting.", "channels_count": 28, "roles_count": 22, "categories": [{"name": "GALLERY", "channels": ["#welcome", "#rules", "#🖼️Art⋆and⋆Photography", "#general", "🔊 Studio VC"]}], "roles": [{"name": "Curator", "color": "#ffffff"}, {"name": "Photographer", "color": "#a1a1aa"}]}, {"code": "kJMNAnWZ6dRp", "name": "Anime Themed Template :)", "icon": "⛩", "verified": true, "language": "English", "topics": ["anime & manga", "roleplay", "aesthetic", "ascii & symbols"], "uses": 1600, "baseStars": 230, "creator": "Anime Community", "description": "Japanese-styled anime server with cute decorative prefixes (`╭・₊ﾟ︶꒷꒦`, `︰🥢・`), bento/ramen themed channels, and RP rooms.", "channels_count": 37, "roles_count": 0, "categories": [{"name": "ANIME STATION", "channels": ["#╭・₊ﾟ︶꒷꒦welcome✦", "#︰🥢・rules︵₊˚﹅", "#╰╮୨🍢୧：verify", "#╭﹕🥡₊╯announcement", "#ʚ˚₊୧﹒suggestions"]}], "roles": []}, {"code": "WMHtr4zXspTA", "name": "Anime Server - By Yato (DE)", "icon": "👺", "verified": true, "language": "Deutsch", "topics": ["anime & manga", "community", "languages"], "uses": 1250, "baseStars": 190, "creator": "qYato", "description": "Großer deutscher Anime- & Manga-Server mit eigenen Kanälen für Jujutsu Kaisen, Attack on Titan, Demon Slayer, JoJo, HxH und Watch-Streams.", "channels_count": 64, "roles_count": 33, "categories": [{"name": "ANIME & MANGA", "channels": ["#✍Allgemein", "#📺Anime-Chat", "#⛔Spoiler", "#👺Demon-Slayer", "#🍣Jujutsu-Kaisen", "#🔰Attack-On-Titan"]}, {"name": "STREAMS", "channels": ["🔊 🔴Anime Stream", "🔊 🔴Manga Stream", "🔊 🎮Game Stream"]}], "roles": [{"name": "Admin", "color": "#e74c3c"}, {"name": "Mod", "color": "#3498db"}, {"name": "Otaku", "color": "#a1a1aa"}]}, {"code": "HTecnXjbjWYM", "name": "(D&D) Dungeons & Dragons", "icon": "⚔", "verified": true, "language": "English", "topics": ["d&d & fantasy", "roleplay", "gaming"], "uses": 4600, "baseStars": 275, "creator": "Jarl Dysnomia", "description": "Complete tabletop Dungeons & Dragons server with rules, auto-assign roles, campaign schedules, dice rooms, and session voice tables.", "channels_count": 30, "roles_count": 18, "categories": [{"name": "TAVERN", "channels": ["#read-my-topic", "#〔🎉〕welcome", "#〔🔔〕announcements", "#『📘』rules", "#〔📇〕auto-assign", "#〔📅〕game-schedule", "🔊 Session Table"]}], "roles": [{"name": "Dungeon Master", "color": "#e74c3c"}, {"name": "Player", "color": "#2ecc71"}]}, {"code": "Zn5mWpEbXGr8", "name": "Hogwarts Roleplay (DE)", "icon": "⚡", "verified": false, "language": "Deutsch", "topics": ["d&d & fantasy", "roleplay", "languages"], "uses": 2200, "baseStars": 168, "creator": "Mrs. Riddle", "description": "Text-RPG in Hogwarts mit Häusern, Unterrichtsräumen, Zauberei-Lore und Rollenspiel-Kanälen auf Deutsch.", "channels_count": 42, "roles_count": 24, "categories": [{"name": "HOGWARTS", "channels": ["#willkommen", "#regeln", "#häuser-wahl", "#große-halle", "#bibliothek"]}], "roles": [{"name": "Schulleiter", "color": "#ffffff"}, {"name": "Gryffindor", "color": "#e74c3c"}, {"name": "Slytherin", "color": "#2ecc71"}]}, {"code": "uzfE639HXHvC", "name": "Extensive FiveM Roleplaying Server", "icon": "🚔", "verified": true, "language": "English", "topics": ["fivem & gta rp", "roleplay", "gaming"], "uses": 8900, "baseStars": 340, "creator": "FiveM RP", "description": "Full-featured FiveM & GTA RP city server layout with allowlist applications, PD/EMS/DOJ departments, IC feeds, and staff control.", "channels_count": 56, "roles_count": 48, "categories": [{"name": "CITY HALL", "channels": ["#announcements", "#rules", "#connect-info", "#applications", "#ooc-chat", "🔊 Waiting Room"]}], "roles": [{"name": "Director", "color": "#ffffff"}, {"name": "LSPD", "color": "#3498db"}, {"name": "EMS", "color": "#e74c3c"}, {"name": "Citizen", "color": "#a1a1aa"}]}, {"code": "qDXv6RbnDKzf", "name": "FiveM / Roblox / Bot Dev Studio", "icon": "🛠", "verified": false, "language": "English", "topics": ["fivem & gta rp", "roblox", "coding & dev", "roleplay"], "uses": 3100, "baseStars": 192, "creator": "Dev Studio", "description": "Multi-platform development community for studios building FiveM scripts, Roblox games, Discord bots, and custom software.", "channels_count": 38, "roles_count": 26, "categories": [{"name": "DEV STUDIO", "channels": ["#announcements", "#fivem-dev", "#roblox-dev", "#discord-bots", "#support", "🔊 Dev Voice"]}], "roles": [{"name": "Founder", "color": "#ffffff"}, {"name": "Scripter", "color": "#3498db"}, {"name": "Client", "color": "#a1a1aa"}]}, {"code": "AZAtbXKVC6WU", "name": "Roleplay Minecraft / FiveM / Roblox", "icon": "🎭", "verified": false, "language": "English", "topics": ["roleplay", "minecraft", "fivem & gta rp", "roblox"], "uses": 1600, "baseStars": 154, "creator": "Multi-RP", "description": "Cross-game roleplay template engineered to work seamlessly for Minecraft RP, FiveM cities, or Roblox RP groups.", "channels_count": 34, "roles_count": 28, "categories": [{"name": "RP HUB", "channels": ["#rules", "#lore", "#applications", "#ic-chat", "#ooc-chat", "🔊 RP Voice"]}], "roles": [{"name": "Staff", "color": "#e74c3c"}, {"name": "Roleplayer", "color": "#a1a1aa"}]}, {"code": "5EnGQTdFUmcF", "name": "Minecraft Server & SMP", "icon": "⛏", "verified": true, "language": "English", "topics": ["minecraft", "gaming", "community"], "uses": 14500, "baseStars": 420, "creator": "MC SMP", "description": "Battle-tested Minecraft SMP Discord template with welcome, rules, info, reaction-roles, leveling tiers, and SMP Admin roles.", "channels_count": 30, "roles_count": 25, "categories": [{"name": "MINECRAFT SMP", "channels": ["#〖👋〗welcome", "#〖⛔〗rules", "#〖ℹ〗info", "#〖🏅〗reaction-roles", "#〖💬〗general", "#〖🐸〗memes", "🔊 SMP Voice"]}], "roles": [{"name": "⚒ Minecraft SMP Admin", "color": "#e74c3c"}, {"name": "Active Chatter [Lv20+]", "color": "#2ecc71"}, {"name": "Rookie [Lv10+]", "color": "#a1a1aa"}]}, {"code": "rUmqjfxWT7K8", "name": "Minecraft Gaming & IP Hub", "icon": "🧱", "verified": false, "language": "English", "topics": ["minecraft", "gaming", "esports & clan"], "uses": 1950, "baseStars": 176, "creator": "MC Network", "description": "Stylish Minecraft server layout with dedicated rules, IP & Port info channel, survival chats, and voice rooms.", "channels_count": 26, "roles_count": 18, "categories": [{"name": "SERVER", "channels": ["#🌟・ʀᴜʟᴇs・⸎", "#🌟・ɪᴘ-ᴘᴏʀᴛ・⸎", "#general", "#builds", "🔊 Survival VC"]}], "roles": [{"name": "Owner", "color": "#ffffff"}, {"name": "Player", "color": "#2ecc71"}]}, {"code": "bnYJyaVuMCqF", "name": "Roblox Game Community", "icon": "◩", "verified": true, "language": "English", "topics": ["roblox", "gaming", "community"], "uses": 4800, "baseStars": 235, "creator": "Phyzr", "description": "Clean 21-channel Roblox game community template with announcements, sneak-peeks, trading, and verified Roblox roles.", "channels_count": 21, "roles_count": 19, "categories": [{"name": "ROBLOX HUB", "channels": ["#announcements", "#rules", "#general", "#trading", "#bug-reports", "🔊 Squad VC"]}], "roles": [{"name": "Developer", "color": "#ffffff"}, {"name": "Tester", "color": "#3498db"}, {"name": "Member", "color": "#a1a1aa"}]}, {"code": "CTqc79wDP7Jt", "name": "Roblox Store & Marketplace", "icon": "🛒", "verified": false, "language": "English", "topics": ["roblox", "business & ads", "crypto & trading"], "uses": 2100, "baseStars": 144, "creator": "Blox Store", "description": "Ready-to-use 26-channel Roblox shop & marketplace layout with product catalogs, vouches, tickets, and buyer roles.", "channels_count": 26, "roles_count": 5, "categories": [{"name": "STOREFRONT", "channels": ["#rules", "#catalog", "#vouches", "#order-ticket", "#general"]}], "roles": [{"name": "Owner", "color": "#ffffff"}, {"name": "Customer", "color": "#2ecc71"}]}, {"code": "xAkHWYehWD26", "name": "Simple Gaming (Fortnite/MC/Roblox)", "icon": "🎮", "verified": true, "language": "English", "topics": ["gaming", "minecraft", "roblox", "community"], "uses": 16400, "baseStars": 390, "creator": "Gaming Hub", "description": "Easy-to-customize multi-game template built for Fortnite, Minecraft, and Roblox squads with spotlight, support, and LFG channels.", "channels_count": 24, "roles_count": 18, "categories": [{"name": "GAMING", "channels": ["#read-channel-topic", "#📜rules", "#❔information", "#🆘support", "#📢announcements", "#🔦spotlight", "🔊 Squad VC"]}], "roles": [{"name": "Admin", "color": "#e74c3c"}, {"name": "Gamer", "color": "#2ecc71"}]}, {"code": "2Pa5BdKYSdvh", "name": "Gaming Clan or eSports Team", "icon": "🏆", "verified": true, "language": "English", "topics": ["esports & clan", "gaming", "community"], "uses": 11200, "baseStars": 355, "creator": "eSports HQ", "description": "Dedicated 30-channel competitive clan and esports organization template with rosters, tryouts, scrims, and staff rooms.", "channels_count": 30, "roles_count": 22, "categories": [{"name": "ESPORTS ORG", "channels": ["#announcements", "#roster", "#tryouts", "#scrims", "#highlights", "🔊 Team Alpha", "🔊 Coach Booth"]}], "roles": [{"name": "Founder", "color": "#ffffff"}, {"name": "Pro Roster", "color": "#f1c40f"}, {"name": "Tryout", "color": "#a1a1aa"}]}, {"code": "c575GntMtqXr", "name": "Twitch Streamer Template", "icon": "🟣", "verified": true, "language": "English", "topics": ["streamer & yt", "gaming", "community"], "uses": 6800, "baseStars": 284, "creator": "Sxrxntyz", "description": "Built for Twitch streamers with go-live alerts, schedule, subscriber lounge, stream clips, and community game-night voice rooms.", "channels_count": 24, "roles_count": 16, "categories": [{"name": "STREAM", "channels": ["#go-live", "#schedule", "#rules", "#general", "#clips", "#sub-lounge", "🔊 Stream VC"]}], "roles": [{"name": "Streamer", "color": "#ffffff"}, {"name": "Mod", "color": "#2ecc71"}, {"name": "Subscriber", "color": "#a855f7"}]}, {"code": "r7BsfBDsGKTf", "name": "Community / Streamer & Giveaways", "icon": "🎁", "verified": false, "language": "English", "topics": ["streamer & yt", "community", "gaming"], "uses": 2100, "baseStars": 165, "creator": "1luvfrost", "description": "All-round Discord template crafted for YouTubers, streamers, and active giveaway communities.", "channels_count": 28, "roles_count": 20, "categories": [{"name": "CREATOR HUB", "channels": ["#announcements", "#giveaways", "#general", "#media", "🔊 Hangout"]}], "roles": [{"name": "Creator", "color": "#ffffff"}, {"name": "VIP", "color": "#f1c40f"}]}, {"code": "uuYJyWYnuC9F", "name": "Dank Memer & Bot Chaos", "icon": "🐸", "verified": true, "language": "English", "topics": ["memes & bots", "gaming", "community"], "uses": 7900, "baseStars": 290, "creator": "Meme Arena", "description": "Massive Dank Memer and bot-minigame server with heist rooms, trading channels, giveaways, and meme feeds.", "channels_count": 48, "roles_count": 60, "categories": [{"name": "DANK ARENA", "channels": ["#rules", "#heists", "#dank-1", "#dank-2", "#memes", "#giveaways", "🔊 Chaos VC"]}], "roles": [{"name": "Heist Manager", "color": "#2ecc71"}, {"name": "Grinder", "color": "#a1a1aa"}]}, {"code": "cJqdyw2axWuC", "name": "Crypto & Trading Server", "icon": "⟁", "verified": true, "language": "English", "topics": ["crypto & trading", "business & ads", "esports & clan"], "uses": 3400, "baseStars": 215, "creator": "Ahsan", "description": "49-channel crypto and market trading hub with alerts, chart discussion, portfolio logs, and trader role tiers.", "channels_count": 49, "roles_count": 48, "categories": [{"name": "MARKETS", "channels": ["#disclaimer", "#market-news", "#charts", "#crypto-chat", "#alerts", "🔊 Trading Desk"]}], "roles": [{"name": "Analyst", "color": "#ffffff"}, {"name": "Trader", "color": "#2ecc71"}]}, {"code": "uMkjdMgJcbAv", "name": "Trade & International Lobbies", "icon": "🌐", "verified": true, "language": "English", "topics": ["crypto & trading", "languages", "business & ads", "gaming"], "uses": 2600, "baseStars": 198, "creator": "Global Trade", "description": "Global marketplace & community layout featuring 16+ international language lobbies (ES, FR, ZH, DE, PT, AR, TR, etc.), roadmap, FAQ, and squad VCs.", "channels_count": 46, "roles_count": 12, "categories": [{"name": "ABOUT & TRADE", "channels": ["#🎉︱welcome", "#📜︱rules", "#🗺︱roadmap", "#📋︱how-to-buy", "#❔︱faq"]}, {"name": "INTERNATIONAL LOBBIES", "channels": ["#🇪🇸︱español", "#🇫🇷︱français", "#🇩🇪︱deutsch", "#🇵🇹︱português", "#🇹🇷︱türkçe", "🔊 🔊︱General"]}], "roles": [{"name": "Owner", "color": "#ffffff"}, {"name": "Discord Developer", "color": "#3498db"}, {"name": "Admin", "color": "#e74c3c"}]}, {"code": "235gmjBHzc9A", "name": "Advertisement & Business Network", "icon": "📣", "verified": false, "language": "English", "topics": ["business & ads", "community"], "uses": 3900, "baseStars": 170, "creator": "Promo Hub", "description": "Organized advertising and promotion hub with dedicated categories for business servers, gaming servers, giveaways, and partnerships.", "channels_count": 36, "roles_count": 18, "categories": [{"name": "ADVERTISING", "channels": ["#rules", "#┋business-servers", "#┋giveaway-servers", "#┋gaming-servers", "#partnerships"]}], "roles": [{"name": "Owner", "color": "#ffffff"}, {"name": "Partner Manager", "color": "#3498db"}]}, {"code": "eMS5DunRJ89Q", "name": "Fitness & Gym Workout Server", "icon": "⬟", "verified": true, "language": "English", "topics": ["fitness & gym", "community", "school & study"], "uses": 2400, "baseStars": 212, "creator": "Gym Community", "description": "34-channel gym and fitness community built for workout splits, PR tracking, form checks, nutrition plans, and daily accountability.", "channels_count": 34, "roles_count": 17, "categories": [{"name": "GYM FLOOR", "channels": ["#welcome", "#rules", "#daily-checkin", "#workout-splits", "#nutrition", "#pr-log", "🔊 Gym Talk"]}], "roles": [{"name": "Coach", "color": "#ffffff"}, {"name": "Lifter", "color": "#e74c3c"}, {"name": "Member", "color": "#a1a1aa"}]}, {"code": "eNSCeqwUg743", "name": "Clean Community & Meme Hub", "icon": "👋", "verified": true, "language": "English", "topics": ["community", "gaming", "memes & bots", "school & study"], "uses": 5100, "baseStars": 245, "creator": "Ceapa", "description": "Friendly, tidy community template with built-in setup tips in #👋・welcome for Dyno, Dank Memer, and Disboard.", "channels_count": 26, "roles_count": 18, "categories": [{"name": "WELCOME", "channels": ["#📜・rules", "#👋・welcome", "#general", "#memes", "#bot-commands", "🔊 Lounge"]}], "roles": [{"name": "Owner", "color": "#ffffff"}, {"name": "Mod", "color": "#3498db"}, {"name": "Member", "color": "#a1a1aa"}]}, {"code": "gkthHJmkAKWS", "name": "An Everything Community Server", "icon": "◉", "verified": false, "language": "English", "topics": ["community", "gaming", "roleplay", "bot support"], "uses": 2900, "baseStars": 180, "creator": "All-In-One", "description": "Versatile mega-community template mixing general hangouts, gaming squads, light RP, and support desks under one roof.", "channels_count": 40, "roles_count": 32, "categories": [{"name": "MAIN", "channels": ["#welcome", "#rules", "#general", "#gaming", "#roleplay", "#support", "🔊 Voice"]}], "roles": [{"name": "Admin", "color": "#e74c3c"}, {"name": "Member", "color": "#a1a1aa"}]}, {"code": "8H28WqgvUCVM", "name": "All-Round Community Backup", "icon": "▣", "verified": false, "language": "English", "topics": ["community", "chill", "friends"], "uses": 1200, "baseStars": 120, "creator": "Community", "description": "Clean real Discord template ready to clone for medium-sized social servers and casual voice hangouts.", "channels_count": 22, "roles_count": 16, "categories": [{"name": "COMMUNITY", "channels": ["#welcome", "#rules", "#general", "#media", "🔊 Hangout"]}], "roles": [{"name": "Admin", "color": "#ffffff"}, {"name": "Member", "color": "#a1a1aa"}]}, {"code": "x6nXQWyjfeZC", "name": "Kytrix Gaming & Chill Cave", "icon": "⚡", "verified": false, "language": "English", "topics": ["gaming", "chill", "dark & noir"], "uses": 1400, "baseStars": 135, "creator": "kytrix", "description": "Clean chill & gaming hangout template with moderator roles, announcements, and organized voice rooms.", "channels_count": 20, "roles_count": 12, "categories": [{"name": "THE CAVE", "channels": ["#announcements", "#rules", "#general", "#gaming", "🔊 Cave VC"]}], "roles": [{"name": "Moderator", "color": "#3498db"}, {"name": "Member", "color": "#a1a1aa"}]}, {"code": "CfR9Ja4vjDjd", "name": "Gaming & Community Starter", "icon": "🕹", "verified": false, "language": "English", "topics": ["gaming", "community"], "uses": 2500, "baseStars": 140, "creator": "discordtemplates.me", "description": "Lightweight gaming and community template from DiscordTemplates.me ready for instant cloning.", "channels_count": 18, "roles_count": 10, "categories": [{"name": "START", "channels": ["#welcome", "#rules", "#general", "#gaming", "🔊 Voice"]}], "roles": [{"name": "Admin", "color": "#e74c3c"}, {"name": "Member", "color": "#a1a1aa"}]}, {"code": "VPZ6258KTWqs", "name": "Social Friends Starter", "icon": "💬", "verified": false, "language": "English", "topics": ["friends", "community", "chill"], "uses": 1800, "baseStars": 125, "creator": "discordtemplates.me", "description": "Compact friend and community server template ready to clone in one click via discord.new.", "channels_count": 15, "roles_count": 8, "categories": [{"name": "FRIENDS", "channels": ["#welcome", "#general", "#media", "🔊 Hangout"]}], "roles": [{"name": "Owner", "color": "#ffffff"}, {"name": "Friend", "color": "#a1a1aa"}]}, {"code": "hvtBQMfw6uSJ", "name": "Discord Official: Gaming", "icon": "⬡", "verified": true, "language": "English", "topics": ["gaming", "friends", "minimalist"], "uses": 1000000, "baseStars": 1420, "creator": "Discord Official", "description": "Discord's permanent official gaming server template with clips/highlights, lobby, and gaming voice channels.", "channels_count": 4, "roles_count": 0, "categories": [{"name": "TEXT CHANNELS", "channels": ["#general", "#clips-and-highlights"]}, {"name": "VOICE CHANNELS", "channels": ["🔊 Lobby", "🔊 Gaming"]}], "roles": []}, {"code": "hgM48av5Q69A", "name": "Discord Official: Friends", "icon": "◎", "verified": true, "language": "English", "topics": ["friends", "chill", "minimalist"], "uses": 890000, "baseStars": 1180, "creator": "Discord Official", "description": "Discord's official compact friend group template for games, music, streaming, and chill calls.", "channels_count": 5, "roles_count": 0, "categories": [{"name": "TEXT CHANNELS", "channels": ["#general", "#games", "#music"]}, {"name": "VOICE CHANNELS", "channels": ["🔊 Lounge", "🔊 Stream Room"]}], "roles": []}, {"code": "FbwUwRp4j8Es", "name": "Discord Official: Study Group", "icon": "◷", "verified": true, "language": "English", "topics": ["school & study", "minimalist"], "uses": 620000, "baseStars": 940, "creator": "Discord Official", "description": "Discord's official study group server with notes/resources, homework help, session planning, and study rooms.", "channels_count": 9, "roles_count": 0, "categories": [{"name": "INFORMATION", "channels": ["#welcome-and-rules", "#notes-resources"]}, {"name": "TEXT CHANNELS", "channels": ["#general", "#homework-help", "#session-planning", "#off-topic"]}, {"name": "VOICE CHANNELS", "channels": ["🔊 Lounge", "🔊 Study Room 1", "🔊 Study Room 2"]}], "roles": []}, {"code": "6exdzMgjZgah", "name": "Discord Official: Artists & Creators", "icon": "✎", "verified": true, "language": "English", "topics": ["art & gfx", "indie", "streamer & yt", "community"], "uses": 510000, "baseStars": 860, "creator": "Discord Official", "description": "Discord's official template for artists, indie makers, and content creators with feedback and self-promo channels.", "channels_count": 8, "roles_count": 0, "categories": [{"name": "INFORMATION", "channels": ["#welcome-and-rules", "#announcements"]}, {"name": "TEXT CHANNELS", "channels": ["#general", "#ideas-and-feedback", "#self-promo"]}, {"name": "VOICE CHANNELS", "channels": ["🔊 Lounge", "🔊 Community Hangout", "🔊 Stream Room"]}], "roles": []}, {"code": "s4WNnBxTDPsY", "name": "Discord Official: School Club", "icon": "🎓", "verified": true, "language": "English", "topics": ["school & study", "community"], "uses": 430000, "baseStars": 710, "creator": "Discord Official", "description": "Discord's official school club server layout for student clubs, societies, and project teams.", "channels_count": 9, "roles_count": 0, "categories": [{"name": "INFORMATION", "channels": ["#welcome-and-rules", "#announcements", "#resources"]}, {"name": "TEXT CHANNELS", "channels": ["#general", "#meeting-plans", "#off-topic"]}, {"name": "VOICE CHANNELS", "channels": ["🔊 Lounge", "🔊 Meeting Room 1", "🔊 Meeting Room 2"]}], "roles": []}, {"code": "64UDvRNCC52Y", "name": "Discord Official: Local Community", "icon": "◈", "verified": true, "language": "English", "topics": ["community", "chill", "friends"], "uses": 390000, "baseStars": 680, "creator": "Discord Official", "description": "Discord's official local community server template for meetups, clubs, and neighborhood groups.", "channels_count": 9, "roles_count": 0, "categories": [{"name": "INFORMATION", "channels": ["#welcome-and-rules", "#announcements", "#resources"]}, {"name": "TEXT CHANNELS", "channels": ["#general", "#meeting-plans", "#off-topic"]}, {"name": "VOICE CHANNELS", "channels": ["🔊 Lounge", "🔊 Meeting Room 1", "🔊 Meeting Room 2"]}], "roles": []}, {"code": "2TffvPucqHkN", "name": "Discord Official: Blank Minimal", "icon": "▪", "verified": true, "language": "English", "topics": ["minimalist", "community"], "uses": 2100000, "baseStars": 990, "creator": "Discord Official", "description": "Clean blank Discord server template with just #general and one Voice Channel—ideal for building from zero.", "channels_count": 2, "roles_count": 0, "categories": [{"name": "TEXT CHANNELS", "channels": ["#general"]}, {"name": "VOICE CHANNELS", "channels": ["🔊 General"]}], "roles": []}];
+    const LANGUAGES = ['All', 'English', 'Français', 'Português', 'Deutsch', 'Español', 'Türkçe', 'Malayalam', 'Hindi'];
 
     // ===== STATE =====
     let currentUser = null;
     let dbTemplates = [];
-    let upvoteCounts = {};
-    let userUpvotes = new Set();
-    let pendingUpvotes = new Set();
-    let activeCategory = 'All';
-    let catsExpanded = false;
-    let searchQuery = '';
-    let sortBy = 'featured';
-    let visibleLimit = PAGE_SIZE;
-    let activePreview = null;
+    let liveStars = {};
+    let userStarred = new Set();
+    let pendingStars = new Set();
+    const discordCache = new Map();
 
-    // ===== HELPERS =====
+    let sortBy = 'starred';
+    let activeTopic = 'all';
+    let activeLang = 'All';
+    let searchQuery = '';
+    let showAllTopics = false;
+    let visibleLimit = PAGE_SIZE;
+
+    let activePreview = null;
+    let activePvTab = 'channels';
+    let fetchedDraft = null;
+
     const $ = (id) => document.getElementById(id);
 
     function esc(str) {
@@ -1141,27 +1070,228 @@
         .replace(/'/g, '&#39;');
     }
 
+    function fmtNum(n) {
+      if (n >= 1000000) return (n / 1000000).toFixed(1).replace(/\.0$/, '') + 'M';
+      if (n >= 1000) return (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, '') + 'k';
+      return String(n);
+    }
+
     let toastTimer;
     function showToast(msg) {
       const el = $('toast');
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
     }
 
-    function getInitials(name) {
-      const clean = String(name || 'S').replace(/[^a-zA-Z0-9 ]/g, '').trim();
-      if (!clean) return 'S';
-      const parts = clean.split(/\s+/);
-      return (parts[0][0] + (parts[1]?.[0] || '')).toUpperCase();
-    }
-
-    function creatorAvatarHtml(name, avatarUrl) {
-      if (avatarUrl) {
-        return `<img src="${esc(avatarUrl)}" alt="${esc(name)}" loading="lazy" />`;
+    async function copyText(text, msg = 'Link copied!') {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(msg);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        showToast(msg);
       }
-      return `<span class="avatar-monogram" aria-hidden="true">${esc(getInitials(name))}</span>`;
+    }
+
+    function templateUrl(code) {
+      return `https://discord.new/${code}`;
+    }
+
+    // Accepts discord.new/<code>, discord.com/template/<code>, xenon.bot/templates/<code>, or bare 12-char code
+    function extractDiscordCode(input) {
+      const raw = String(input || '').trim();
+      if (!raw) return null;
+      const m = raw.match(/(?:https?:\/\/)?(?:www\.)?(?:discord\.new|discord(?:app)?\.com\/template|xenon\.bot\/templates)\/([a-zA-Z0-9_-]{8,32})/i);
+      if (m) return m[1];
+      if (/^[a-zA-Z0-9_-]{8,32}$/.test(raw)) return raw;
+      return null;
+    }
+
+    function extractAllCodes(text) {
+      const found = [];
+      const seen = new Set();
+      const urlRegex = /(?:https?:\/\/)?(?:www\.)?(?:discord\.new|discord(?:app)?\.com\/template|xenon\.bot\/templates)\/([a-zA-Z0-9_-]{8,32})/gi;
+      let m;
+      while ((m = urlRegex.exec(text)) !== null) {
+        if (!seen.has(m[1])) {
+          seen.add(m[1]);
+          found.push(m[1]);
+        }
+      }
+      // Also check standalone codes per line if no URLs matched on that line
+      for (const token of text.split(/[\s,]+/)) {
+        const clean = token.trim();
+        if (/^[a-zA-Z0-9]{12}$/.test(clean) && !seen.has(clean)) {
+          seen.add(clean);
+          found.push(clean);
+        }
+      }
+      return found;
+    }
+
+    function intToHexColor(num) {
+      if (!num || num === 0) return '#a1a1aa';
+      return '#' + Number(num).toString(16).padStart(6, '0');
+    }
+
+    function channelPrefix(type) {
+      if (type === 2) return '🔊 ';
+      if (type === 5) return '📢 ';
+      if (type === 13) return '🎙️ ';
+      if (type === 15 || type === 16) return '🗂️ ';
+      return '#';
+    }
+
+    function parseDiscordTemplatePayload(data) {
+      const guild = data.serialized_source_guild || {};
+      const rawChannels = Array.isArray(guild.channels) ? guild.channels : [];
+      const rawRoles = Array.isArray(guild.roles) ? guild.roles : [];
+
+      const catsById = new Map();
+      const catList = rawChannels
+        .filter((c) => c.type === 4)
+        .sort((a, b) => (a.position ?? 0) - (b.position ?? 0));
+
+      for (const cat of catList) {
+        catsById.set(cat.id, { name: cat.name || 'CATEGORY', channels: [] });
+      }
+
+      const uncategorized = { name: 'CHANNELS', channels: [] };
+      const leafChannels = rawChannels
+        .filter((c) => c.type !== 4)
+        .sort((a, b) => (a.position ?? 0) - (b.position ?? 0));
+
+      for (const ch of leafChannels) {
+        const label = channelPrefix(ch.type) + (ch.name || 'channel');
+        if (ch.parent_id != null && catsById.has(ch.parent_id)) {
+          catsById.get(ch.parent_id).channels.push(label);
+        } else {
+          uncategorized.channels.push(label);
+        }
+      }
+
+      const categories = [];
+      if (uncategorized.channels.length) categories.push(uncategorized);
+      for (const cat of catList) {
+        const group = catsById.get(cat.id);
+        if (group.channels.length) categories.push(group);
+      }
+
+      const roles = rawRoles
+        .filter((r) => r.name && r.name !== '@everyone')
+        .sort((a, b) => (b.id ?? 0) - (a.id ?? 0))
+        .map((r) => ({ name: r.name, color: intToHexColor(r.color) }));
+
+      return {
+        code: data.code,
+        name: data.name || guild.name || 'Discord Server Template',
+        description: data.description || guild.description || '',
+        uses: Number(data.usage_count) || 0,
+        channels_count: leafChannels.length,
+        roles_count: roles.length,
+        categories: categories.length ? categories : [{ name: 'CHANNELS', channels: ['#general'] }],
+        roles
+      };
+    }
+
+    async function fetchDiscordTemplate(code) {
+      if (discordCache.has(code)) return discordCache.get(code);
+
+      const apiUrl = `https://discord.com/api/v10/guilds/templates/${encodeURIComponent(code)}`;
+      const endpoints = [
+        apiUrl,
+        `https://corsproxy.io/?url=${encodeURIComponent(apiUrl)}`,
+        `https://api.allorigins.win/raw?url=${encodeURIComponent(apiUrl)}`,
+        `https://api.codetabs.com/v1/proxy/?quest=${encodeURIComponent(apiUrl)}`
+      ];
+
+      let lastErr = 'Could not reach Discord API';
+      for (const url of endpoints) {
+        try {
+          const ctrl = new AbortController();
+          const timer = setTimeout(() => ctrl.abort(), 7500);
+          const res = await fetch(url, { signal: ctrl.signal });
+          clearTimeout(timer);
+
+          if (res.status === 404) {
+            throw Object.assign(new Error('Invalid or deleted Discord template link (404).'), { fatal: true });
+          }
+          if (!res.ok) {
+            lastErr = `HTTP ${res.status}`;
+            continue;
+          }
+
+          const json = await res.json();
+          if (json && json.code && json.serialized_source_guild) {
+            const parsed = parseDiscordTemplatePayload(json);
+            discordCache.set(code, parsed);
+            return parsed;
+          }
+          if (json && json.code === 10057) {
+            throw Object.assign(new Error('Unknown Discord template link — double-check the URL.'), { fatal: true });
+          }
+        } catch (err) {
+          if (err && err.fatal) throw err;
+          lastErr = err?.message || 'Network/CORS blocked';
+        }
+      }
+      throw new Error(lastErr);
+    }
+
+    function serializeForSupabase(categories, roles) {
+      const lines = [];
+      for (const cat of categories || []) {
+        lines.push(`[${cat.name}]`);
+        for (const ch of cat.channels || []) lines.push(ch);
+      }
+      if (roles && roles.length) {
+        lines.push('[__ROLES__]');
+        for (const r of roles.slice(0, 40)) lines.push(`${r.name}|${r.color || '#a1a1aa'}`);
+      }
+      return lines;
+    }
+
+    function deserializeFromSupabase(rawLines) {
+      if (!Array.isArray(rawLines) || !rawLines.length) {
+        return { categories: [{ name: 'CHANNELS', channels: ['#general', '🔊 General'] }], roles: [] };
+      }
+      const categories = [];
+      const roles = [];
+      let current = null;
+      let inRoles = false;
+
+      for (const item of rawLines) {
+        const s = String(item || '').trim();
+        if (!s) continue;
+        if (s === '[__ROLES__]') { inRoles = true; continue; }
+        if (inRoles) {
+          const [rName, rColor] = s.split('|');
+          if (rName) roles.push({ name: rName, color: rColor || '#a1a1aa' });
+          continue;
+        }
+        const m = s.match(/^\[(.+)\]$/);
+        if (m) {
+          current = { name: m[1].trim(), channels: [] };
+          categories.push(current);
+        } else {
+          if (!current) {
+            current = { name: 'CHANNELS', channels: [] };
+            categories.push(current);
+          }
+          current.channels.push(s);
+        }
+      }
+      return {
+        categories: categories.length ? categories : [{ name: 'CHANNELS', channels: ['#general'] }],
+        roles
+      };
     }
 
     function getUserProfile(user) {
@@ -1179,19 +1309,46 @@
       return { name, avatar };
     }
 
-    async function copyText(text, label = 'Copied!') {
-      try {
-        await navigator.clipboard.writeText(text);
-        showToast(label);
-      } catch {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        ta.remove();
-        showToast(label);
-      }
+    function normalizeDbTemplate(row) {
+      const cleanCode = extractDiscordCode(row.code) || row.code;
+      const rawTags = (row.tags || '').split(',').map((s) => s.trim()).filter(Boolean);
+      const detectedLang = LANGUAGES.find((l) => l !== 'All' && rawTags.some((t) => t.toLowerCase() === l.toLowerCase())) || 'English';
+      const topics = [
+        (row.category || 'community').toLowerCase(),
+        ...rawTags.map((t) => t.toLowerCase()).filter((t) => t !== detectedLang.toLowerCase())
+      ];
+      const unpacked = deserializeFromSupabase(row.preview_channels);
+
+      return {
+        id: row.id,
+        code: cleanCode,
+        name: row.name,
+        icon: (row.name || 'S')[0].toUpperCase(),
+        verified: false,
+        communityUpload: true,
+        language: detectedLang,
+        topics: [...new Set(topics)].slice(0, 5),
+        uses: 1,
+        baseStars: 0,
+        creator: row.creator_name || 'Community Member',
+        creator_id: row.creator_id,
+        description: row.description,
+        channels_count: Number(row.channels_count) || unpacked.categories.reduce((a, c) => a + c.channels.length, 0),
+        roles_count: Number(row.roles_count) || unpacked.roles.length,
+        roles: unpacked.roles,
+        categories: unpacked.categories,
+        created_at: row.created_at
+      };
+    }
+
+    function getAllTemplates() {
+      const dbCodes = new Set(dbTemplates.map((t) => t.code));
+      const curated = CURATED_TEMPLATES.filter((t) => !dbCodes.has(t.code));
+      return [...dbTemplates, ...curated];
+    }
+
+    function getStarCount(tpl) {
+      return (tpl.baseStars || 0) + (liveStars[tpl.code] || 0);
     }
 
     // ===== AUTH =====
@@ -1207,18 +1364,16 @@
     async function signOut() {
       await sb.auth.signOut();
       currentUser = null;
-      userUpvotes.clear();
-      if (activeCategory === 'Mine') activeCategory = 'All';
+      userStarred.clear();
       renderAuth();
-      renderCategories();
-      renderTemplates();
+      renderAll();
       showToast('Signed out');
     }
 
     function renderAuth() {
       const area = $('authArea');
       if (!currentUser) {
-        area.innerHTML = `<button class="btn btn-sm" id="loginBtn">Sign in</button>`;
+        area.innerHTML = `<button class="btn btn-sm btn-ghost" id="loginBtn">Log In</button>`;
         $('loginBtn').addEventListener('click', signInWithDiscord);
         return;
       }
@@ -1233,289 +1388,346 @@
       $('logoutBtn').addEventListener('click', signOut);
     }
 
-    // ===== DATA =====
+    // ===== SUPABASE DATA =====
     async function loadData() {
       const [tplRes, upRes] = await Promise.all([
         sb.from('templates').select('*').eq('approved', true).order('created_at', { ascending: false }),
         sb.from('upvotes').select('template_code, user_id')
       ]);
 
-      if (!tplRes.error) {
-        dbTemplates = (tplRes.data || []).map((t) => ({ ...t, communityUpload: true }));
-      } else {
-        console.error(tplRes.error);
+      if (!tplRes.error && tplRes.data) {
+        dbTemplates = tplRes.data.map(normalizeDbTemplate);
       }
 
-      upvoteCounts = {};
-      userUpvotes.clear();
-
+      liveStars = {};
+      userStarred.clear();
       if (!upRes.error && upRes.data) {
         for (const row of upRes.data) {
-          upvoteCounts[row.template_code] = (upvoteCounts[row.template_code] || 0) + 1;
+          liveStars[row.template_code] = (liveStars[row.template_code] || 0) + 1;
           if (currentUser && row.user_id === currentUser.id) {
-            userUpvotes.add(row.template_code);
+            userStarred.add(row.template_code);
           }
         }
       }
-
-      renderCategories();
-      renderTemplates();
+      renderAll();
     }
 
-    function getAllTemplates() {
-      const dbCodes = new Set(dbTemplates.map((t) => t.code));
-      const catalog = CATALOG_TEMPLATES.filter((t) => !dbCodes.has(t.code));
-      return [...dbTemplates, ...catalog];
-    }
-
-    // ===== UPVOTE =====
-    async function toggleUpvote(code) {
+    async function toggleStar(code, e) {
+      if (e) e.stopPropagation();
       if (!currentUser) {
-        showToast('Sign in with Discord to upvote');
+        showToast('Log in with Discord to star templates');
         return;
       }
-      if (pendingUpvotes.has(code)) return;
-      pendingUpvotes.add(code);
+      if (pendingStars.has(code)) return;
+      pendingStars.add(code);
 
-      const already = userUpvotes.has(code);
+      const already = userStarred.has(code);
       if (already) {
-        userUpvotes.delete(code);
-        upvoteCounts[code] = Math.max(0, (upvoteCounts[code] || 1) - 1);
+        userStarred.delete(code);
+        liveStars[code] = Math.max(0, (liveStars[code] || 1) - 1);
       } else {
-        userUpvotes.add(code);
-        upvoteCounts[code] = (upvoteCounts[code] || 0) + 1;
+        userStarred.add(code);
+        liveStars[code] = (liveStars[code] || 0) + 1;
       }
-      renderTemplates();
-      if (activePreview && activePreview.code === code) updatePreviewUpvoteBtn(code);
+      renderAll();
+      if (activePreview && activePreview.code === code) updateModalStar(activePreview);
 
       try {
         if (already) {
-          const { error } = await sb
-            .from('upvotes')
-            .delete()
-            .eq('template_code', code)
-            .eq('user_id', currentUser.id);
+          const { error } = await sb.from('upvotes').delete().eq('template_code', code).eq('user_id', currentUser.id);
           if (error) throw error;
         } else {
-          const { error } = await sb
-            .from('upvotes')
-            .insert({ template_code: code, user_id: currentUser.id });
+          const { error } = await sb.from('upvotes').insert({ template_code: code, user_id: currentUser.id });
           if (error) throw error;
         }
       } catch (err) {
-        console.error(err);
         if (already) {
-          userUpvotes.add(code);
-          upvoteCounts[code] = (upvoteCounts[code] || 0) + 1;
+          userStarred.add(code);
+          liveStars[code] = (liveStars[code] || 0) + 1;
         } else {
-          userUpvotes.delete(code);
-          upvoteCounts[code] = Math.max(0, (upvoteCounts[code] || 1) - 1);
+          userStarred.delete(code);
+          liveStars[code] = Math.max(0, (liveStars[code] || 1) - 1);
         }
-        showToast('Upvote error: ' + err.message);
-        renderTemplates();
-        if (activePreview && activePreview.code === code) updatePreviewUpvoteBtn(code);
+        showToast('Error: ' + err.message);
+        renderAll();
+        if (activePreview && activePreview.code === code) updateModalStar(activePreview);
       } finally {
-        pendingUpvotes.delete(code);
+        pendingStars.delete(code);
       }
     }
 
     // ===== RENDERING =====
-    function populateSubmitCategories() {
-      $('fCategory').innerHTML = BASE_CATEGORIES.map(
-        (cat) => `<option value="${esc(cat)}">${esc(cat)}</option>`
+    function renderFilterPills() {
+      const all = getAllTemplates();
+      const topicCounts = {};
+      for (const t of all) {
+        for (const tp of t.topics) topicCounts[tp] = (topicCounts[tp] || 0) + 1;
+      }
+
+      const visibleTopics = showAllTopics ? ALL_TOPICS : ALL_TOPICS.slice(0, 14);
+
+      let html = `<button class="pill ${activeTopic === 'all' ? 'active' : ''}" data-topic="all">all <span class="pill-count">${all.length}</span></button>`;
+      if (dbTemplates.length) {
+        html += `<button class="pill ${activeTopic === '__community__' ? 'active' : ''}" data-topic="__community__">uploads <span class="pill-count">${dbTemplates.length}</span></button>`;
+      }
+      html += visibleTopics.map((tp) => {
+        const cnt = topicCounts[tp] || 0;
+        return `<button class="pill ${activeTopic === tp ? 'active' : ''}" data-topic="${esc(tp)}">${esc(tp)} <span class="pill-count">${cnt}</span></button>`;
+      }).join('');
+
+      html += `<button class="pill" id="toggleTopicsBtn">${showAllTopics ? 'less ▴' : `all ${ALL_TOPICS.length} ▾`}</button>`;
+      $('topicPills').innerHTML = html;
+
+      const usedLangs = new Set(all.map((t) => t.language));
+      const langList = LANGUAGES.filter((l) => l === 'All' || usedLangs.has(l));
+      $('langPills').innerHTML = langList.map(
+        (lang) => `<button class="pill ${activeLang === lang ? 'active' : ''}" data-lang="${esc(lang)}">${esc(lang)}</button>`
       ).join('');
     }
 
-    function renderCategories() {
-      const cats = ['All', 'Community Uploads'];
-      if (currentUser) cats.push('Mine');
-      cats.push(...BASE_CATEGORIES);
+    function cardHtml(t, compact = false) {
+      const stars = getStarCount(t);
+      const isStarred = userStarred.has(t.code);
+      const url = templateUrl(t.code);
 
-      const bar = $('categoryBar');
-      bar.className = `cats ${catsExpanded ? 'expanded' : ''}`;
-      bar.innerHTML = cats.map(
-        (cat) => `<button class="cat-btn ${cat === activeCategory ? 'active' : ''}" data-cat="${esc(cat)}">${esc(cat)}</button>`
-      ).join('');
+      return `
+        <article class="card" data-open="${esc(t.code)}">
+          <div class="card-head">
+            <div class="card-ident">
+              <div class="tpl-icon">${esc(t.icon)}</div>
+              <div class="card-title-wrap">
+                <h3 class="card-title">${esc(t.name)}</h3>
+                ${t.verified ? '<span class="verified-dot" title="Verified">✓</span>' : ''}
+                ${t.communityUpload ? '<span class="live-pill">Uploaded</span>' : ''}
+              </div>
+            </div>
+            <button class="btn btn-sm" data-copylink="${esc(url)}" title="Copy discord.new link">Copy Link</button>
+          </div>
 
-      const toggle = $('toggleCatsBtn');
-      toggle.className = `cat-toggle ${catsExpanded ? 'open' : ''}`;
-      toggle.innerHTML = catsExpanded ? 'Collapse &#9652;' : `All ${BASE_CATEGORIES.length} &#9662;`;
+          ${compact ? '' : `<p class="card-desc">${esc(t.description)}</p>`}
+
+          <div class="card-link-row">
+            <span class="card-link-url">${esc(url)}</span>
+            <a class="btn btn-sm btn-white" href="${esc(url)}" target="_blank" rel="noopener" data-stop="1">Use ↗</a>
+          </div>
+
+          ${
+            compact
+              ? ''
+              : `<div class="card-tags">
+                  <span class="tag tag-lang">${esc(t.language)}</span>
+                  ${t.topics.map((tp) => `<span class="tag">${esc(tp)}</span>`).join('')}
+                </div>`
+          }
+
+          <div class="card-foot">
+            <span>${t.channels_count} ch &middot; ${t.roles_count} roles</span>
+            <div class="foot-right">
+              <span>${fmtNum(t.uses)} uses</span>
+              <button class="star-btn ${isStarred ? 'starred' : ''}" data-star="${esc(t.code)}" title="Star template">
+                ★ ${fmtNum(stars)}
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
     }
 
-    function getFilteredTemplates() {
+    function renderPicked() {
+      const showPicked = !searchQuery.trim() && activeTopic === 'all' && activeLang === 'All';
+      $('pickedSection').style.display = showPicked ? 'block' : 'none';
+      if (!showPicked) return;
+
+      const daySeed = Math.floor(Date.now() / 86400000);
+      const pool = CURATED_TEMPLATES.filter((t) => t.verified);
+      const picks = [
+        pool[daySeed % pool.length],
+        pool[(daySeed + 7) % pool.length],
+        pool[(daySeed + 15) % pool.length]
+      ];
+
+      $('pickedGrid').innerHTML =
+        cardHtml(picks[0], false) +
+        cardHtml(picks[1], true) +
+        cardHtml(picks[2], true);
+    }
+
+    function renderGrid() {
       const all = getAllTemplates();
       const q = searchQuery.trim().toLowerCase();
 
       let list = all.filter((t) => {
-        if (activeCategory === 'Community Uploads' && !t.communityUpload) return false;
-        else if (activeCategory === 'Mine' && (!currentUser || t.creator_id !== currentUser.id)) return false;
-        else if (activeCategory !== 'All' && activeCategory !== 'Community Uploads' && activeCategory !== 'Mine' && t.category !== activeCategory) return false;
+        if (activeTopic === '__community__' && !t.communityUpload) return false;
+        else if (activeTopic !== 'all' && activeTopic !== '__community__' && !t.topics.includes(activeTopic)) return false;
+        if (activeLang !== 'All' && t.language !== activeLang) return false;
 
         if (!q) return true;
+        const chText = t.categories.map((c) => c.name + ' ' + c.channels.join(' ')).join(' ').toLowerCase();
         return (
           t.name.toLowerCase().includes(q) ||
           t.code.toLowerCase().includes(q) ||
-          t.category.toLowerCase().includes(q) ||
+          templateUrl(t.code).toLowerCase().includes(q) ||
           t.description.toLowerCase().includes(q) ||
-          (t.tags || '').toLowerCase().includes(q) ||
-          (t.creator_name || '').toLowerCase().includes(q)
+          t.topics.some((tp) => tp.includes(q)) ||
+          t.language.toLowerCase().includes(q) ||
+          t.creator.toLowerCase().includes(q) ||
+          chText.includes(q)
         );
       });
 
       list.sort((a, b) => {
-        if (sortBy === 'upvotes') {
-          const diff = (upvoteCounts[b.code] || 0) - (upvoteCounts[a.code] || 0);
-          if (diff !== 0) return diff;
-          return (b.communityUpload ? 1 : 0) - (a.communityUpload ? 1 : 0);
+        if (sortBy === 'recent') {
+          const cDiff = (b.communityUpload ? 1 : 0) - (a.communityUpload ? 1 : 0);
+          if (cDiff !== 0) return cDiff;
+          return new Date(b.created_at || 0) - new Date(a.created_at || 0);
         }
-        if (sortBy === 'newest') {
-          const diff = (b.communityUpload ? 1 : 0) - (a.communityUpload ? 1 : 0);
-          if (diff !== 0) return diff;
-          return new Date(b.created_at) - new Date(a.created_at);
-        }
-        if (sortBy === 'channels') return (b.channels_count || 0) - (a.channels_count || 0);
-        if (sortBy === 'alpha') return a.name.localeCompare(b.name);
-
-        const scoreA = (a.communityUpload ? 5000 : 0) + (upvoteCounts[a.code] || 0) * 100 + (a.rank || 0);
-        const scoreB = (b.communityUpload ? 5000 : 0) + (upvoteCounts[b.code] || 0) * 100 + (b.rank || 0);
-        return scoreB - scoreA;
+        if (sortBy === 'trending') return (b.uses || 0) - (a.uses || 0);
+        return getStarCount(b) - getStarCount(a);
       });
 
-      return list;
-    }
-
-    function renderTemplates() {
-      const all = getAllTemplates();
-      const totalUpvotes = Object.values(upvoteCounts).reduce((a, b) => a + b, 0);
-      $('statTemplates').textContent = all.length;
-      $('statUpvotes').textContent = totalUpvotes;
-      $('statCategories').textContent = BASE_CATEGORIES.length;
-
-      const filtered = getFilteredTemplates();
-      const visible = filtered.slice(0, visibleLimit);
-
-      $('resultsCount').textContent = `SHOWING ${visible.length} OF ${filtered.length} TEMPLATES${activeCategory !== 'All' ? ' · ' + activeCategory.toUpperCase() : ''}`;
-      $('communityCount').textContent = dbTemplates.length ? `${dbTemplates.length} LIVE UPLOADS` : '';
+      const visible = list.slice(0, visibleLimit);
+      $('countHeading').textContent = `${list.length} real template${list.length === 1 ? '' : 's'}`;
+      const notes = [];
+      if (activeTopic !== 'all') notes.push(activeTopic === '__community__' ? 'uploads' : activeTopic);
+      if (activeLang !== 'All') notes.push(activeLang);
+      if (q) notes.push(`"${q}"`);
+      $('activeFilterNote').textContent = notes.join(' · ');
 
       const grid = $('templateGrid');
-      const loadMoreWrap = $('loadMoreWrap');
-
-      if (!filtered.length) {
-        grid.innerHTML = `<div class="empty">No templates found. Try another search or publish the first one in this category!</div>`;
-        loadMoreWrap.style.display = 'none';
+      const moreWrap = $('loadMoreWrap');
+      if (!list.length) {
+        grid.innerHTML = `<div class="empty">No templates in this category yet. Tap <strong>+ Submit / Bulk</strong> to paste real <strong>discord.new</strong> links into this category!</div>`;
+        moreWrap.style.display = 'none';
         return;
       }
 
-      grid.innerHTML = visible.map((t) => {
-        const count = upvoteCounts[t.code] || 0;
-        const upvoted = userUpvotes.has(t.code);
-        const tags = (t.tags || '')
-          .split(',')
-          .map((s) => s.trim())
-          .filter(Boolean)
-          .slice(0, 4);
+      grid.innerHTML = visible.map((t) => cardHtml(t, false)).join('');
 
-        return `
-          <article class="card">
-            <div class="card-top">
-              <div class="badges">
-                <span class="badge">${esc(t.category)}</span>
-                ${t.communityUpload ? '<span class="badge badge-white">Community</span>' : ''}
-                ${t.official ? '<span class="badge">Official</span>' : ''}
-              </div>
-              <button class="upvote-btn ${upvoted ? 'upvoted' : ''}" data-upvote="${esc(t.code)}" title="Upvote">
-                &#9650; ${count}
-              </button>
-            </div>
-
-            <h3 class="card-title">${esc(t.name)}</h3>
-            <p class="card-desc">${esc(t.description)}</p>
-
-            <div class="card-code">
-              <span>${esc(t.code)}</span>
-              <span># ${Number(t.channels_count) || 0} &middot; @ ${Number(t.roles_count) || 0}</span>
-            </div>
-
-            ${
-              tags.length
-                ? `<div class="tags-list">${tags.map((tag) => `<span class="tag-pill">#${esc(tag)}</span>`).join('')}</div>`
-                : ''
-            }
-
-            <div class="card-footer">
-              <div class="creator">
-                ${creatorAvatarHtml(t.creator_name, t.creator_avatar)}
-                <span>${esc(t.creator_name)}</span>
-              </div>
-              <div class="card-actions">
-                <button class="btn btn-sm" data-preview="${esc(t.code)}">Preview</button>
-                <button class="btn btn-sm btn-white" data-copy="${esc(t.code)}">Copy</button>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join('');
-
-      if (visible.length < filtered.length) {
-        const remaining = filtered.length - visible.length;
-        $('loadMoreBtn').textContent = `Load More (${Math.min(PAGE_SIZE, remaining)} of ${remaining} remaining)`;
-        loadMoreWrap.style.display = 'flex';
+      if (visible.length < list.length) {
+        const rem = list.length - visible.length;
+        $('loadMoreBtn').textContent = `Load More (${Math.min(PAGE_SIZE, rem)} of ${rem} remaining)`;
+        moreWrap.style.display = 'flex';
       } else {
-        loadMoreWrap.style.display = 'none';
+        moreWrap.style.display = 'none';
       }
     }
 
-    // ===== PREVIEW MODAL =====
-    function updatePreviewUpvoteBtn(code) {
-      const btn = $('pvUpvoteBtn');
-      const count = upvoteCounts[code] || 0;
-      btn.textContent = `▲ ${count}`;
-      btn.className = `btn btn-sm ${userUpvotes.has(code) ? 'btn-white' : ''}`;
+    function renderAll() {
+      renderFilterPills();
+      renderPicked();
+      renderGrid();
     }
 
-    function openPreview(code) {
-      const tpl = getAllTemplates().find((t) => t.code === code);
+    // ===== PREVIEW MODAL (LIVE DISCORD API SYNC) =====
+    function updateModalStar(tpl) {
+      const btn = $('pvStarBtn');
+      btn.textContent = `★ ${fmtNum(getStarCount(tpl))}`;
+      btn.className = `star-btn ${userStarred.has(tpl.code) ? 'starred' : ''}`;
+    }
+
+    function renderChannelTreeHtml(categories) {
+      return categories.map((cat) => `
+        <div class="dc-group">
+          <div class="dc-cat-name"><span>▾</span><span>${esc(cat.name)}</span></div>
+          ${cat.channels.map((ch) => `<div class="dc-ch">${esc(ch)}</div>`).join('')}
+        </div>
+      `).join('');
+    }
+
+    function renderPreviewBody() {
+      if (!activePreview) return;
+      const t = activePreview;
+      const body = $('pvBody');
+
+      document.querySelectorAll('#previewOverlay .pv-tab').forEach((el) => {
+        el.classList.toggle('active', el.dataset.pvtab === activePvTab);
+      });
+
+      if (activePvTab === 'channels') {
+        body.innerHTML = renderChannelTreeHtml(t.categories);
+        return;
+      }
+
+      if (activePvTab === 'roles') {
+        if (!t.roles || !t.roles.length) {
+          body.innerHTML = `<div style="color:var(--text-3); font-size:0.84rem;">Uses Discord's default @everyone role (or syncing from Discord).</div>`;
+          return;
+        }
+        body.innerHTML = `
+          <div style="font-size:0.74rem; color:var(--text-3); font-family:'JetBrains Mono',monospace; margin-bottom:10px;">
+            ROLES (${t.roles.length})
+          </div>
+          <div class="roles-wrap">
+            ${t.roles.map((r) => `
+              <span class="role-chip">
+                <span class="role-dot" style="background:${esc(r.color || '#a1a1aa')}"></span>
+                ${esc(r.name)}
+              </span>
+            `).join('')}
+          </div>
+        `;
+        return;
+      }
+
+      const url = templateUrl(t.code);
+      body.innerHTML = `
+        <div class="steps-list">
+          <div class="step-item"><span class="step-num">01</span><span>Tap <strong>Use Template ↗</strong> above (or copy <span class="inline-link">${esc(url)}</span> and open it in Discord).</span></div>
+          <div class="step-item"><span class="step-num">02</span><span>Discord opens the native <strong>Create a Server</strong> screen showing every channel and role from this template.</span></div>
+          <div class="step-item"><span class="step-num">03</span><span>Pick your server name and icon, hit <strong>Create</strong>, and your server is live instantly.</span></div>
+        </div>
+      `;
+    }
+
+    async function openPreview(code, customLiveTpl = null) {
+      const tpl = customLiveTpl || getAllTemplates().find((t) => t.code === code);
       if (!tpl) return;
-      activePreview = tpl;
+      activePreview = { ...tpl };
+      activePvTab = 'channels';
 
-      $('pvTitle').textContent = tpl.name;
-      $('pvBadges').innerHTML = `
-        <span class="badge">${esc(tpl.category)}</span>
-        ${tpl.communityUpload ? '<span class="badge badge-white">Community</span>' : ''}
-        ${tpl.official ? '<span class="badge">Official</span>' : ''}
-      `;
-      $('pvDesc').textContent = tpl.description;
-      $('pvCodeText').textContent = tpl.code;
-      $('pvCounts').textContent = `${Number(tpl.channels_count) || 0} CH · ${Number(tpl.roles_count) || 0} ROLES`;
+      const url = templateUrl(activePreview.code);
+      $('pvIcon').textContent = activePreview.icon;
+      $('pvTitle').textContent = activePreview.name;
+      $('pvVerified').style.display = activePreview.verified ? 'inline-grid' : 'none';
+      $('pvMeta').textContent = `${activePreview.channels_count} channels · ${activePreview.roles_count} roles · ${fmtNum(activePreview.uses)} uses`;
+      $('pvDesc').textContent = activePreview.description || 'Discord server template ready to clone.';
+      $('pvTags').innerHTML =
+        `<span class="tag tag-lang">${esc(activePreview.language)}</span>` +
+        (activePreview.topics || []).map((tp) => `<span class="tag">${esc(tp)}</span>`).join('');
+      $('pvLinkText').textContent = url;
+      $('pvUseLink').href = url;
+      $('pvCreator').textContent = `By ${activePreview.creator}`;
 
-      const rawChannels = Array.isArray(tpl.preview_channels) && tpl.preview_channels.length
-        ? tpl.preview_channels
-        : ['#welcome', '#rules', '#announcements', '#general', '#media', '🔊 Lounge'];
-
-      const textCh = rawChannels.filter((c) => !String(c).includes('🔊'));
-      const voiceCh = rawChannels.filter((c) => String(c).includes('🔊'));
-
-      let chHtml = '';
-      if (textCh.length) {
-        chHtml += `<div class="dc-cat">&#9662; Text Channels</div>` +
-          textCh.map((c) => `<div class="dc-channel">${esc(c)}</div>`).join('');
-      }
-      if (voiceCh.length) {
-        chHtml += `<div class="dc-cat">&#9662; Voice Channels</div>` +
-          voiceCh.map((c) => `<div class="dc-channel">${esc(c)}</div>`).join('');
-      }
-      $('pvChannels').innerHTML = chHtml;
-
-      $('pvCreatorWrap').innerHTML = `
-        ${creatorAvatarHtml(tpl.creator_name, tpl.creator_avatar)}
-        <span>${esc(tpl.creator_name || 'Unknown')}</span>
-      `;
-
-      const isOwner = currentUser && tpl.creator_id && tpl.creator_id === currentUser.id;
+      const isOwner = currentUser && activePreview.creator_id && activePreview.creator_id === currentUser.id;
       $('pvDeleteBtn').style.display = isOwner ? 'inline-flex' : 'none';
 
-      updatePreviewUpvoteBtn(tpl.code);
+      const badge = $('pvSyncBadge');
+      badge.className = 'sync-badge';
+      badge.textContent = 'Syncing with Discord...';
+
+      updateModalStar(activePreview);
+      renderPreviewBody();
       $('previewOverlay').classList.add('open');
+
+      try {
+        const live = await fetchDiscordTemplate(activePreview.code);
+        if (!activePreview || activePreview.code !== live.code) return;
+        activePreview.categories = live.categories;
+        activePreview.roles = live.roles;
+        activePreview.channels_count = live.channels_count;
+        activePreview.roles_count = live.roles_count;
+        if (live.uses) activePreview.uses = live.uses;
+
+        $('pvMeta').textContent = `${activePreview.channels_count} channels · ${activePreview.roles_count} roles · ${fmtNum(activePreview.uses)} uses`;
+        badge.className = 'sync-badge live';
+        badge.textContent = '● Live from Discord';
+        renderPreviewBody();
+      } catch {
+        if (activePreview && activePreview.code === code) {
+          badge.className = 'sync-badge';
+          badge.textContent = 'Cached preview';
+        }
+      }
     }
 
     async function deleteActiveTemplate() {
@@ -1539,20 +1751,90 @@
       await loadData();
     }
 
-    // ===== SUBMIT MODAL =====
+    // ===== SUBMIT & BULK IMPORT MODAL =====
+    function setSubmitMode(mode) {
+      document.querySelectorAll('#submitModeTabs .pv-tab').forEach((t) => {
+        t.classList.toggle('active', t.dataset.smode === mode);
+      });
+      $('submitForm').style.display = mode === 'single' ? 'block' : 'none';
+      $('bulkForm').style.display = mode === 'bulk' ? 'block' : 'none';
+    }
+
+    function resetSubmitModal() {
+      fetchedDraft = null;
+      $('submitForm').reset();
+      $('bulkForm').reset();
+      $('fetchStatus').className = 'fetch-status';
+      $('fetchStatus').textContent = '';
+      $('fetchPreview').className = 'mini-preview';
+      $('fetchPreview').innerHTML = '';
+      $('bulkStatus').className = 'fetch-status';
+      $('bulkStatus').textContent = '';
+      setSubmitMode('single');
+    }
+
     function openSubmitModal() {
       if (!currentUser) {
-        showToast('Sign in with Discord to submit');
+        showToast('Log in with Discord to submit templates');
         signInWithDiscord();
         return;
       }
+      resetSubmitModal();
       $('submitOverlay').classList.add('open');
+    }
+
+    async function runAutoFetch() {
+      const code = extractDiscordCode($('fLink').value);
+      const status = $('fetchStatus');
+      const preview = $('fetchPreview');
+      const btn = $('fetchBtn');
+
+      if (!code) {
+        status.className = 'fetch-status show err';
+        status.textContent = 'Paste a valid https://discord.new/<code> or xenon.bot/templates/<code> link.';
+        preview.className = 'mini-preview';
+        fetchedDraft = null;
+        return;
+      }
+
+      $('fLink').value = templateUrl(code);
+      btn.disabled = true;
+      btn.textContent = 'Loading...';
+      status.className = 'fetch-status show';
+      status.textContent = `Fetching channels & roles from Discord (${code})...`;
+      preview.className = 'mini-preview';
+
+      try {
+        const parsed = await fetchDiscordTemplate(code);
+        fetchedDraft = parsed;
+
+        if (!$('fName').value.trim()) $('fName').value = parsed.name;
+        if (!$('fDesc').value.trim() && parsed.description) $('fDesc').value = parsed.description;
+
+        status.className = 'fetch-status show ok';
+        status.textContent = `✓ Loaded ${parsed.channels_count} channels & ${parsed.roles_count} roles from Discord (${fmtNum(parsed.uses)} uses)`;
+
+        preview.innerHTML = renderChannelTreeHtml(parsed.categories);
+        preview.className = 'mini-preview show';
+      } catch (err) {
+        fetchedDraft = null;
+        status.className = 'fetch-status show err';
+        status.textContent = err.fatal
+          ? '✕ ' + err.message
+          : `⚠ Auto-load couldn't reach Discord right now (${err.message}). You can still publish the discord.new link!`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Auto-Load';
+      }
     }
 
     async function handleSubmit(e) {
       e.preventDefault();
-      if (!currentUser) {
-        showToast('Please sign in first');
+      if (!currentUser) return;
+
+      const code = extractDiscordCode($('fLink').value);
+      if (!code) {
+        showToast('Enter a valid https://discord.new/... link');
         return;
       }
 
@@ -1560,22 +1842,33 @@
       btn.disabled = true;
       btn.textContent = 'Publishing...';
 
+      if (!fetchedDraft || fetchedDraft.code !== code) {
+        try {
+          fetchedDraft = await fetchDiscordTemplate(code);
+        } catch (err) {
+          if (err.fatal) {
+            btn.disabled = false;
+            btn.textContent = 'Publish Template';
+            showToast(err.message);
+            return;
+          }
+        }
+      }
+
       const { name: creatorName, avatar: creatorAvatar } = getUserProfile(currentUser);
-      const previewChannels = $('fPreview').value
-        .split(/[\n,]/)
-        .map((s) => s.trim())
-        .filter(Boolean)
-        .slice(0, 20);
+      const lang = $('fLang').value;
+      const extraTags = $('fTags').value.split(',').map((s) => s.trim()).filter(Boolean);
+      const mergedTags = [...new Set([lang, ...extraTags])].join(', ');
 
       const payload = {
-        code: $('fCode').value.trim(),
-        name: $('fName').value.trim(),
+        code,
+        name: $('fName').value.trim() || fetchedDraft?.name || 'Discord Template',
         category: $('fCategory').value,
-        description: $('fDesc').value.trim(),
-        tags: $('fTags').value.trim(),
-        channels_count: Math.max(1, parseInt($('fChannels').value, 10) || 24),
-        roles_count: Math.max(1, parseInt($('fRoles').value, 10) || 16),
-        preview_channels: previewChannels,
+        description: $('fDesc').value.trim() || fetchedDraft?.description || 'Clone directly in Discord via discord.new.',
+        tags: mergedTags,
+        channels_count: fetchedDraft?.channels_count || 10,
+        roles_count: fetchedDraft?.roles_count || 4,
+        preview_channels: fetchedDraft ? serializeForSupabase(fetchedDraft.categories, fetchedDraft.roles) : ['[CHANNELS]', '#general', '🔊 General'],
         creator_id: currentUser.id,
         creator_name: creatorName,
         creator_avatar: creatorAvatar
@@ -1587,86 +1880,233 @@
       btn.textContent = 'Publish Template';
 
       if (error) {
-        if (error.code === '23505') {
-          showToast('That template code already exists.');
-        } else {
-          showToast('Error: ' + error.message);
-        }
+        showToast(error.code === '23505' ? 'That discord.new template is already listed!' : 'Error: ' + error.message);
         return;
       }
 
-      $('submitForm').reset();
+      resetSubmitModal();
       $('submitOverlay').classList.remove('open');
       showToast('Template published!');
       await loadData();
     }
 
+    async function handleBulkImport(e) {
+      e.preventDefault();
+      if (!currentUser) return;
+
+      const codes = extractAllCodes($('bLinks').value);
+      const status = $('bulkStatus');
+      const btn = $('bulkBtn');
+
+      if (!codes.length) {
+        status.className = 'fetch-status show err';
+        status.textContent = 'No valid discord.new or xenon.bot/templates links found.';
+        return;
+      }
+
+      const existing = new Set(getAllTemplates().map((t) => t.code));
+      const toImport = codes.filter((c) => !existing.has(c));
+
+      if (!toImport.length) {
+        status.className = 'fetch-status show ok';
+        status.textContent = `All ${codes.length} link(s) are already in your directory!`;
+        return;
+      }
+
+      btn.disabled = true;
+      const { name: creatorName, avatar: creatorAvatar } = getUserProfile(currentUser);
+      const category = $('bCategory').value;
+      const lang = $('bLang').value;
+
+      let added = 0;
+      let failed = 0;
+
+      for (let i = 0; i < toImport.length; i++) {
+        const code = toImport[i];
+        status.className = 'fetch-status show';
+        status.textContent = `Importing ${i + 1}/${toImport.length}: https://discord.new/${code} ... (Added: ${added}, Failed: ${failed})`;
+
+        try {
+          const parsed = await fetchDiscordTemplate(code);
+          const payload = {
+            code,
+            name: parsed.name || `Discord Server (${code})`,
+            category,
+            description: parsed.description || 'Real Discord server template auto-imported via discord.new.',
+            tags: lang,
+            channels_count: parsed.channels_count || 10,
+            roles_count: parsed.roles_count || 4,
+            preview_channels: serializeForSupabase(parsed.categories, parsed.roles),
+            creator_id: currentUser.id,
+            creator_name: creatorName,
+            creator_avatar: creatorAvatar
+          };
+          const { error } = await sb.from('templates').insert(payload);
+          if (error) failed++;
+          else added++;
+        } catch {
+          failed++;
+        }
+      }
+
+      btn.disabled = false;
+      status.className = `fetch-status show ${added ? 'ok' : 'err'}`;
+      status.textContent = `Done! Imported ${added} real template(s) into "${category}"${failed ? ` (${failed} skipped/invalid)` : ''}.`;
+      if (added) {
+        showToast(`Imported ${added} templates!`);
+        await loadData();
+      }
+    }
+
+    async function handleSearchAction() {
+      const val = $('searchInput').value.trim();
+      const pastedCode = extractDiscordCode(val);
+      if (pastedCode && /discord\.new|discord\.com\/template|xenon\.bot\/templates/i.test(val)) {
+        const existing = getAllTemplates().find((t) => t.code === pastedCode);
+        if (existing) { openPreview(existing.code); return; }
+        showToast('Inspecting live Discord template...');
+        try {
+          const live = await fetchDiscordTemplate(pastedCode);
+          openPreview(live.code, {
+            code: live.code,
+            name: live.name,
+            icon: (live.name || 'D')[0].toUpperCase(),
+            verified: false,
+            language: 'English',
+            topics: ['live preview'],
+            uses: live.uses,
+            baseStars: 0,
+            creator: 'Discord Template',
+            description: live.description || 'Live preview fetched directly from Discord.',
+            channels_count: live.channels_count,
+            roles_count: live.roles_count,
+            roles: live.roles,
+            categories: live.categories
+          });
+        } catch (err) {
+          showToast(err.message);
+        }
+        return;
+      }
+      searchQuery = val;
+      visibleLimit = PAGE_SIZE;
+      renderPicked();
+      renderGrid();
+    }
+
     // ===== EVENTS =====
     $('year').textContent = new Date().getFullYear();
 
-    $('toggleCatsBtn').addEventListener('click', () => {
-      catsExpanded = !catsExpanded;
-      renderCategories();
-    });
+    const catOptions = ALL_TOPICS.map(
+      (tp) => `<option value="${esc(tp)}">${esc(tp.charAt(0).toUpperCase() + tp.slice(1))}</option>`
+    ).join('');
+    $('fCategory').innerHTML = catOptions;
+    $('bCategory').innerHTML = catOptions;
 
-    $('categoryBar').addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-cat]');
+    $('sortPills').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-sort]');
       if (!btn) return;
-      activeCategory = btn.dataset.cat;
+      sortBy = btn.dataset.sort;
       visibleLimit = PAGE_SIZE;
-      renderCategories();
-      renderTemplates();
+      document.querySelectorAll('#sortPills .pill').forEach((p) => p.classList.toggle('active', p === btn));
+      renderGrid();
     });
 
-    let searchDebounce;
+    $('topicPills').addEventListener('click', (e) => {
+      if (e.target.closest('#toggleTopicsBtn')) {
+        showAllTopics = !showAllTopics;
+        renderFilterPills();
+        return;
+      }
+      const btn = e.target.closest('[data-topic]');
+      if (!btn) return;
+      activeTopic = btn.dataset.topic;
+      visibleLimit = PAGE_SIZE;
+      renderAll();
+    });
+
+    $('langPills').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-lang]');
+      if (!btn) return;
+      activeLang = btn.dataset.lang;
+      visibleLimit = PAGE_SIZE;
+      renderAll();
+    });
+
+    let searchTimer;
     $('searchInput').addEventListener('input', (e) => {
-      clearTimeout(searchDebounce);
-      searchDebounce = setTimeout(() => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
         searchQuery = e.target.value;
         visibleLimit = PAGE_SIZE;
-        renderTemplates();
-      }, 120);
+        renderPicked();
+        renderGrid();
+      }, 100);
     });
 
-    $('sortSelect').addEventListener('change', (e) => {
-      sortBy = e.target.value;
-      visibleLimit = PAGE_SIZE;
-      renderTemplates();
+    $('searchInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') handleSearchAction();
     });
+    $('searchBtn').addEventListener('click', handleSearchAction);
 
     $('loadMoreBtn').addEventListener('click', () => {
       visibleLimit += PAGE_SIZE;
-      renderTemplates();
+      renderGrid();
     });
 
-    $('templateGrid').addEventListener('click', (e) => {
-      const upBtn = e.target.closest('[data-upvote]');
-      if (upBtn) return toggleUpvote(upBtn.dataset.upvote);
+    [$('pickedGrid'), $('templateGrid')].forEach((container) => {
+      container.addEventListener('click', (e) => {
+        if (e.target.closest('[data-stop]')) return;
 
-      const pvBtn = e.target.closest('[data-preview]');
-      if (pvBtn) return openPreview(pvBtn.dataset.preview);
+        const copyBtn = e.target.closest('[data-copylink]');
+        if (copyBtn) {
+          e.stopPropagation();
+          return copyText(copyBtn.dataset.copylink, 'Copied ' + copyBtn.dataset.copylink);
+        }
 
-      const cpBtn = e.target.closest('[data-copy]');
-      if (cpBtn) return copyText(cpBtn.dataset.copy, `Copied ${cpBtn.dataset.copy}`);
+        const starBtn = e.target.closest('[data-star]');
+        if (starBtn) return toggleStar(starBtn.dataset.star, e);
+
+        const card = e.target.closest('[data-open]');
+        if (card) return openPreview(card.dataset.open);
+      });
     });
 
-    $('openSubmitBtn').addEventListener('click', openSubmitModal);
-    $('heroSubmitBtn').addEventListener('click', openSubmitModal);
-    $('submitForm').addEventListener('submit', handleSubmit);
-
-    $('closePreview').addEventListener('click', () => $('previewOverlay').classList.remove('open'));
-    $('closeSubmit').addEventListener('click', () => $('submitOverlay').classList.remove('open'));
-    $('pvCopyCode').addEventListener('click', () => {
-      if (activePreview) copyText(activePreview.code, `Copied ${activePreview.code}`);
+    document.querySelector('#previewOverlay .pv-tabs-left').addEventListener('click', (e) => {
+      const tab = e.target.closest('[data-pvtab]');
+      if (!tab) return;
+      activePvTab = tab.dataset.pvtab;
+      renderPreviewBody();
     });
-    $('pvUpvoteBtn').addEventListener('click', () => {
-      if (activePreview) toggleUpvote(activePreview.code);
+
+    $('submitModeTabs').addEventListener('click', (e) => {
+      const tab = e.target.closest('[data-smode]');
+      if (!tab) return;
+      setSubmitMode(tab.dataset.smode);
+    });
+
+    $('pvCopyLink').addEventListener('click', () => {
+      if (activePreview) copyText(templateUrl(activePreview.code), 'Copied ' + templateUrl(activePreview.code));
+    });
+    $('pvStarBtn').addEventListener('click', () => {
+      if (activePreview) toggleStar(activePreview.code);
     });
     $('pvDeleteBtn').addEventListener('click', deleteActiveTemplate);
 
-    [$('previewOverlay'), $('submitOverlay')].forEach((overlay) => {
-      overlay.addEventListener('click', (e) => {
-        if (e.target === overlay) overlay.classList.remove('open');
+    $('fetchBtn').addEventListener('click', runAutoFetch);
+    $('fLink').addEventListener('paste', () => setTimeout(runAutoFetch, 60));
+
+    $('openSubmitBtn').addEventListener('click', openSubmitModal);
+    $('ctaSubmitBtn').addEventListener('click', openSubmitModal);
+    $('submitForm').addEventListener('submit', handleSubmit);
+    $('bulkForm').addEventListener('submit', handleBulkImport);
+
+    $('closePreview').addEventListener('click', () => $('previewOverlay').classList.remove('open'));
+    $('closeSubmit').addEventListener('click', () => $('submitOverlay').classList.remove('open'));
+
+    [$('previewOverlay'), $('submitOverlay')].forEach((ov) => {
+      ov.addEventListener('click', (e) => {
+        if (e.target === ov) ov.classList.remove('open');
       });
     });
 
@@ -1677,10 +2117,14 @@
       }
     });
 
+    $('faqList').addEventListener('click', (e) => {
+      const btn = e.target.closest('.faq-q');
+      if (!btn) return;
+      btn.parentElement.classList.toggle('open');
+    });
+
     // ===== INIT =====
-    populateSubmitCategories();
-    renderCategories();
-    renderTemplates();
+    renderAll();
 
     sb.auth.onAuthStateChange((_event, session) => {
       currentUser = session?.user || null;
