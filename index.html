@@ -4347,20 +4347,32 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
+    function goExploreAll() {
+      setActiveDock('explore');
+      $('navExploreBtn').classList.add('active');
+      $('navMineBtn').classList.remove('active');
+      if (activeTopic !== 'all') {
+        activeTopic = 'all';
+        visibleLimit = PAGE_SIZE;
+        renderAll();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
     $('brandTopLink').addEventListener('click', (e) => {
       e.preventDefault();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      setActiveDock('explore');
+      goExploreAll();
     });
 
-    $('navExploreBtn').addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
+    $('navExploreBtn').addEventListener('click', goExploreAll);
     $('navShuffleBtn').addEventListener('click', openShuffleModal);
     $('heroShuffleBtn').addEventListener('click', openShuffleModal);
     $('navTopicsBtn').addEventListener('click', openTopicsSheet);
     $('navMineBtn').addEventListener('click', () => {
       if (!currentUser) return;
+      $('navExploreBtn').classList.remove('active');
+      $('navMineBtn').classList.add('active');
+      setActiveDock('mine');
       activeTopic = '__mine__';
       visibleLimit = PAGE_SIZE;
       renderAll();
@@ -4374,8 +4386,7 @@
       if (!btn) return;
       const action = btn.dataset.dock;
       if (action === 'explore') {
-        setActiveDock('explore');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        goExploreAll();
       } else if (action === 'shuffle') {
         setActiveDock('shuffle');
         openShuffleModal();
