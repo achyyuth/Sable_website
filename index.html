@@ -904,8 +904,8 @@
       max-width: 440px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 4px;
+      grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+      gap: 3px;
       padding: 6px;
       border-radius: 22px;
       background: rgba(14, 14, 19, 0.9);
@@ -1657,9 +1657,16 @@
         <button class="nav-link" id="navShuffleBtn" type="button">Shuffle</button>
         <button class="nav-link" id="navTopicsBtn" type="button">Categories</button>
         <button class="nav-link" id="openAiBtn" type="button">✦ AI Prompt</button>
+        <button class="nav-link" id="navMineBtn" type="button" style="display:none;">My Uploads</button>
       </nav>
 
       <div class="nav-right">
+        <a
+          class="btn btn-ghost btn-sm desktop-only"
+          href="https://discord.com/oauth2/authorize?client_id=1584760279391141962&permissions=8&scope=bot%20applications.commands"
+          target="_blank"
+          rel="noopener"
+        >Add Bot</a>
         <button class="btn btn-white btn-sm desktop-only" id="openSubmitBtn" type="button">+ Publish</button>
         <div id="authArea">
           <button class="btn btn-sm btn-ghost" id="loginBtn" type="button">Log In</button>
@@ -1681,7 +1688,13 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
             Shuffle Layouts
           </button>
-          <button class="btn" id="bannerAiBtn" type="button">✦ AI Prompt Maker</button>
+          <button class="btn" id="bannerAiBtn" type="button">✦ AI Prompt</button>
+          <a
+            class="btn"
+            href="https://discord.com/oauth2/authorize?client_id=1584760279391141962&permissions=8&scope=bot%20applications.commands"
+            target="_blank"
+            rel="noopener"
+          >Add Bot ↗</a>
         </div>
       </div>
       <div class="hero-stats">
@@ -1838,6 +1851,10 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M7 12h10"/><path d="M10 18h4"/></svg>
         <span>Topics</span>
       </button>
+      <button class="dock-item" type="button" data-dock="mine" id="dockMineBtn" style="display:none;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="M14 3v5h5"/></svg>
+        <span>My Posts</span>
+      </button>
     </div>
   </nav>
 
@@ -1893,6 +1910,7 @@
         <div class="link-box" style="margin:12px 0 0;">
           <span class="link-box-url" id="shLinkText">https://discord.new/...</span>
           <div class="link-box-actions">
+            <button class="btn btn-xs" id="shCopyBotBtn" type="button" title="Copy /template bot command">Copy Bot</button>
             <button class="btn btn-xs" id="shCopyBtn" type="button">Copy Link</button>
             <a class="btn btn-xs btn-white" id="shUseBtn" href="#" target="_blank" rel="noopener">Use ↗</a>
           </div>
@@ -1958,8 +1976,9 @@
       <div class="link-box">
         <span class="link-box-url" id="pvLinkText">https://discord.new/...</span>
         <div class="link-box-actions">
+          <button class="btn btn-sm" id="pvCopyBot" type="button" title="Copy /template bot command">Copy Bot</button>
           <button class="btn btn-sm" id="pvCopyLink" type="button">Copy Link</button>
-          <a class="btn btn-sm btn-white" id="pvUseLink" href="#" target="_blank" rel="noopener">Use Template ↗</a>
+          <a class="btn btn-sm btn-white" id="pvUseLink" href="#" target="_blank" rel="noopener">Use ↗</a>
         </div>
       </div>
 
@@ -2944,7 +2963,9 @@
       const all = getAllTemplates();
       const q = searchQuery.trim().toLowerCase();
       return all.filter((t) => {
-        if (activeTopic === '__community__' && !t.communityUpload) return false;
+        if (activeTopic === '__mine__') {
+          if (!currentUser || !t.creator_id || t.creator_id !== currentUser.id) return false;
+        } else if (activeTopic === '__community__' && !t.communityUpload) return false;
         else if (activeTopic !== 'all' && activeTopic !== '__community__' && !t.topics.includes(activeTopic)) return false;
         if (activeLang !== 'All' && t.language !== activeLang) return false;
 
@@ -2988,11 +3009,18 @@
 
     function renderAuth() {
       const area = $('authArea');
+      const dockMine = $('dockMineBtn');
+      const navMine = $('navMineBtn');
       if (!currentUser) {
+        if (dockMine) dockMine.style.display = 'none';
+        if (navMine) navMine.style.display = 'none';
+        if (activeTopic === '__mine__') activeTopic = 'all';
         area.innerHTML = `<button class="btn btn-sm btn-ghost" id="loginBtn" type="button">Log In</button>`;
         $('loginBtn').addEventListener('click', signInWithDiscord);
         return;
       }
+      if (dockMine) dockMine.style.display = 'flex';
+      if (navMine) navMine.style.display = 'inline-flex';
       const { name, avatar } = getUserProfile(currentUser);
       area.innerHTML = `
         <div class="user-chip">
@@ -3128,7 +3156,7 @@
       bar.classList.toggle('show', hasFilter);
       if (hasFilter) {
         const parts = [];
-        if (activeTopic !== 'all') parts.push(activeTopic === '__community__' ? 'Uploads' : formatCategoryLabel(activeTopic));
+        if (activeTopic !== 'all') parts.push(activeTopic === '__mine__' ? 'My Publications' : (activeTopic === '__community__' ? 'Uploads' : formatCategoryLabel(activeTopic)));
         if (activeLang !== 'All') parts.push(activeLang);
         if (searchQuery.trim()) parts.push(`"${searchQuery.trim()}"`);
         $('activeFilterSummary').textContent = `Filter: ${parts.join(' · ')}`;
@@ -3218,7 +3246,8 @@
           <div class="card-foot">
             <span>${t.channels_count} ch &middot; ${t.roles_count} roles &middot; ${fmtNum(t.uses)}</span>
             <div class="card-actions">
-              <button class="btn btn-xs" data-copylink="${esc(url)}" type="button">Copy Link</button>
+              <button class="btn btn-xs" data-copybot="${esc(url)}" type="button" title="Copy /template bot command">Copy Bot</button>
+              <button class="btn btn-xs" data-copylink="${esc(url)}" type="button">Copy</button>
               <a class="btn btn-xs btn-white" href="${esc(url)}" target="_blank" rel="noopener" data-stop="1">Use ↗</a>
             </div>
           </div>
@@ -3261,7 +3290,7 @@
       const visible = list.slice(0, visibleLimit);
       $('countHeading').textContent = `${list.length} template${list.length === 1 ? '' : 's'}`;
       const notes = [];
-      if (activeTopic !== 'all') notes.push(activeTopic === '__community__' ? 'Uploads' : formatCategoryLabel(activeTopic));
+      if (activeTopic !== 'all') notes.push(activeTopic === '__mine__' ? 'My Publications' : (activeTopic === '__community__' ? 'Uploads' : formatCategoryLabel(activeTopic)));
       if (activeLang !== 'All') notes.push(activeLang);
       if (searchQuery.trim()) notes.push(`"${searchQuery.trim()}"`);
       $('activeFilterNote').textContent = notes.join(' · ');
@@ -3269,7 +3298,9 @@
       const grid = $('templateGrid');
       const moreWrap = $('loadMoreWrap');
       if (!list.length) {
-        grid.innerHTML = `<div class="empty">No templates here yet. Tap <strong>+ Publish</strong> to add one to this category!</div>`;
+        grid.innerHTML = activeTopic === '__mine__'
+          ? `<div class="empty">You haven't published any templates yet. Tap <strong>+ Publish</strong> to add your first one!</div>`
+          : `<div class="empty">No templates here yet. Tap <strong>+ Publish</strong> to add one to this category!</div>`;
         moreWrap.style.display = 'none';
         return;
       }
@@ -4280,6 +4311,13 @@
     $('navShuffleBtn').addEventListener('click', openShuffleModal);
     $('heroShuffleBtn').addEventListener('click', openShuffleModal);
     $('navTopicsBtn').addEventListener('click', openTopicsSheet);
+    $('navMineBtn').addEventListener('click', () => {
+      if (!currentUser) return;
+      activeTopic = '__mine__';
+      visibleLimit = PAGE_SIZE;
+      renderAll();
+      $('catalogSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
     $('quickTopicsBtn').addEventListener('click', openTopicsSheet);
 
     // ===== MOBILE BOTTOM DOCK NAVIGATION =====
@@ -4301,6 +4339,13 @@
       } else if (action === 'topics') {
         setActiveDock('topics');
         openTopicsSheet();
+      } else if (action === 'mine') {
+        if (!currentUser) return;
+        setActiveDock('mine');
+        activeTopic = '__mine__';
+        visibleLimit = PAGE_SIZE;
+        renderAll();
+        $('catalogSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     });
 
@@ -4308,6 +4353,13 @@
     $('closeShuffle').addEventListener('click', () => { closeOverlay('shuffleOverlay'); setActiveDock('explore'); });
     $('shNextBtn').addEventListener('click', nextShuffle);
     $('shPrevBtn').addEventListener('click', prevShuffle);
+    $('shCopyBotBtn').addEventListener('click', () => {
+      const t = currentShuffleItem();
+      if (t) {
+        const cmd = `/template ${templateUrl(t.code)}`;
+        copyText(cmd, 'Copied ' + cmd);
+      }
+    });
     $('shCopyBtn').addEventListener('click', () => {
       const t = currentShuffleItem();
       if (t) copyText(templateUrl(t.code), 'Copied ' + templateUrl(t.code));
@@ -4432,6 +4484,13 @@
       container.addEventListener('click', (e) => {
         if (e.target.closest('[data-stop]')) return;
 
+        const copyBotBtn = e.target.closest('[data-copybot]');
+        if (copyBotBtn) {
+          e.stopPropagation();
+          const cmd = `/template ${copyBotBtn.dataset.copybot}`;
+          return copyText(cmd, 'Copied ' + cmd);
+        }
+
         const copyBtn = e.target.closest('[data-copylink]');
         if (copyBtn) {
           e.stopPropagation();
@@ -4459,6 +4518,12 @@
       setSubmitMode(tab.dataset.smode);
     });
 
+    $('pvCopyBot').addEventListener('click', () => {
+      if (activePreview) {
+        const cmd = `/template ${templateUrl(activePreview.code)}`;
+        copyText(cmd, 'Copied ' + cmd);
+      }
+    });
     $('pvCopyLink').addEventListener('click', () => {
       if (activePreview) copyText(templateUrl(activePreview.code), 'Copied ' + templateUrl(activePreview.code));
     });
