@@ -1008,11 +1008,38 @@
 
     .sheet-handle {
       display: none;
-      width: 40px;
-      height: 4px;
+      width: 44px;
+      height: 5px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.24);
-      margin: -6px auto 14px;
+      background: rgba(255, 255, 255, 0.28);
+      margin: -4px auto 14px;
+      position: relative;
+      cursor: grab;
+      touch-action: none;
+      transition: background 0.15s, width 0.2s var(--spring);
+    }
+    .sheet-handle::after {
+      content: '';
+      position: absolute;
+      inset: -14px -48px;
+    }
+    .modal.sheet-dragging .sheet-handle {
+      background: rgba(255, 255, 255, 0.65);
+      width: 56px;
+      cursor: grabbing;
+    }
+    .modal.sheet-dragging {
+      animation: none !important;
+      transition: none !important;
+      will-change: transform;
+    }
+    .modal.sheet-closing {
+      animation: none !important;
+      transition: transform 0.24s var(--ease-out) !important;
+    }
+    .modal.sheet-snap {
+      animation: none !important;
+      transition: transform 0.3s var(--spring) !important;
     }
 
     .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
@@ -2490,13 +2517,28 @@
       $('mobileDock').classList.toggle('hidden', anyOpen);
     }
 
+    function resetSheetStyles(ov) {
+      if (!ov) return;
+      ov.style.transition = '';
+      ov.style.backgroundColor = '';
+      const modal = ov.querySelector('.modal');
+      if (modal) {
+        modal.classList.remove('sheet-dragging', 'sheet-closing', 'sheet-snap');
+        modal.style.transform = '';
+      }
+    }
+
     function openOverlay(id) {
-      $(id).classList.add('open');
+      const ov = $(id);
+      resetSheetStyles(ov);
+      ov.classList.add('open');
       syncOverlayState();
     }
 
     function closeOverlay(id) {
-      $(id).classList.remove('open');
+      const ov = $(id);
+      ov.classList.remove('open');
+      resetSheetStyles(ov);
       syncOverlayState();
     }
 
@@ -4604,11 +4646,106 @@
       openPreview(btn.dataset.aimatch);
     });
 
-    // Backdrop click & keyboard shortcuts (Escape + Shuffle Arrow/Space keys)
+    // Backdrop click, swipe-down-to-close sheets & keyboard shortcuts
     ALL_OVERLAY_IDS.forEach((id) => {
-      $(id).addEventListener('click', (e) => {
-        if (e.target === $(id)) { closeOverlay(id); setActiveDock('explore'); }
+      const ov = $(id);
+      ov.addEventListener('click', (e) => {
+        if (e.target === ov) { closeOverlay(id); setActiveDock('explore'); }
       });
+
+      const modal = ov.querySelector('.modal');
+      if (!modal) return;
+
+      let startY = 0, startX = 0, startTime = 0, dy = 0;
+      let tracking = false, dragging = false, fromHandle = false;
+
+      function isInsideScrolledChild(el) {
+        let cur = el;
+        while (cur && cur !== modal) {
+          if (cur.scrollHeight > cur.clientHeight + 2 && cur.scrollTop > 0) return true;
+          cur = cur.parentElement;
+        }
+        return false;
+      }
+
+      modal.addEventListener('touchstart', (e) => {
+        if (window.innerWidth > 768 || e.touches.length !== 1) return;
+        const t = e.target;
+        fromHandle = !!t.closest('.sheet-handle, .modal-head');
+        if (!fromHandle && (modal.scrollTop > 0 || isInsideScrolledChild(t) || t.closest('input, textarea'))) {
+          tracking = false;
+          return;
+        }
+        startY = e.touches[0].clientY;
+        startX = e.touches[0].clientX;
+        startTime = Date.now();
+        dy = 0;
+        tracking = true;
+        dragging = false;
+      }, { passive: true });
+
+      modal.addEventListener('touchmove', (e) => {
+        if (!tracking) return;
+        const cy = e.touches[0].clientY;
+        const cx = e.touches[0].clientX;
+        const diffY = cy - startY;
+        const diffX = cx - startX;
+
+        if (!dragging) {
+          if (diffY > 8 && Math.abs(diffY) > Math.abs(diffX) * 1.15) {
+            dragging = true;
+            modal.classList.remove('sheet-snap', 'sheet-closing');
+            modal.classList.add('sheet-dragging');
+          } else if (diffY < -8 || Math.abs(diffX) > 12) {
+            tracking = false;
+            return;
+          } else {
+            return;
+          }
+        }
+
+        if (dragging) {
+          if (e.cancelable) e.preventDefault();
+          dy = Math.max(0, diffY);
+          modal.style.transform = `translateY(${dy}px)`;
+          const alpha = Math.max(0.15, 0.84 * (1 - dy / Math.max(320, modal.offsetHeight)));
+          ov.style.backgroundColor = `rgba(0, 0, 0, ${alpha.toFixed(3)})`;
+        }
+      }, { passive: false });
+
+      const finishSheetDrag = () => {
+        if (!tracking) return;
+        tracking = false;
+        if (!dragging) return;
+        dragging = false;
+        modal.classList.remove('sheet-dragging');
+
+        const elapsed = Math.max(1, Date.now() - startTime);
+        const velocity = dy / elapsed;
+        const shouldClose = dy > 95 || (dy > 35 && velocity > 0.45);
+
+        if (shouldClose) {
+          modal.classList.add('sheet-closing');
+          ov.style.transition = 'background-color 0.22s ease';
+          ov.style.backgroundColor = 'rgba(0, 0, 0, 0)';
+          modal.style.transform = 'translateY(105%)';
+          setTimeout(() => {
+            closeOverlay(id);
+            setActiveDock('explore');
+          }, 230);
+        } else {
+          modal.classList.add('sheet-snap');
+          ov.style.transition = 'background-color 0.24s ease';
+          ov.style.backgroundColor = '';
+          modal.style.transform = 'translateY(0)';
+          setTimeout(() => {
+            if (!dragging) resetSheetStyles(ov);
+          }, 300);
+        }
+      };
+
+      modal.addEventListener('touchend', finishSheetDrag, { passive: true });
+      modal.addEventListener('touchcancel', finishSheetDrag, { passive: true });
     });
 
     document.addEventListener('keydown', (e) => {
