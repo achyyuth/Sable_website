@@ -46,7 +46,11 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      max-width: 100%;
+    }
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -54,9 +58,11 @@
       color: var(--text);
       min-height: 100vh;
       min-height: 100dvh;
+      width: 100%;
+      max-width: 100%;
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
+      overflow-x: clip;
       padding-left: env(safe-area-inset-left);
       padding-right: env(safe-area-inset-right);
     }
@@ -141,6 +147,7 @@
     .nav {
       position: sticky;
       top: 0;
+      width: 100%;
       z-index: 55;
       background: rgba(0, 0, 0, 0.8);
       backdrop-filter: blur(22px);
@@ -385,7 +392,7 @@
       flex-wrap: wrap;
     }
 
-    .hero-left { max-width: 620px; }
+    .hero-left { max-width: 620px; min-width: 0; width: 100%; }
 
     .hero-eyebrow {
       display: inline-flex;
@@ -479,6 +486,9 @@
       flex-direction: column;
       gap: 11px;
       margin-bottom: 22px;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
     }
 
     .search-bar {
@@ -486,7 +496,7 @@
       gap: 8px;
     }
 
-    .search-wrap { flex: 1; position: relative; }
+    .search-wrap { flex: 1; min-width: 0; position: relative; }
 
     .search-wrap svg {
       position: absolute;
@@ -526,6 +536,9 @@
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
     }
 
     .segmented {
@@ -564,6 +577,9 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
     }
 
     .pills {
@@ -574,7 +590,9 @@
       padding: 2px 0;
       scrollbar-width: none;
       -webkit-overflow-scrolling: touch;
-      flex: 1;
+      flex: 1 1 auto;
+      min-width: 0;
+      max-width: 100%;
     }
     .pills::-webkit-scrollbar { display: none; }
 
@@ -652,6 +670,8 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
+      min-width: 0;
+      max-width: 100%;
       padding: 16px 18px;
       display: flex;
       flex-direction: column;
@@ -1699,7 +1719,7 @@
           <button class="seg-btn" data-sort="recent" type="button">Recent</button>
         </div>
 
-        <div class="pills" id="langPills" style="flex:0 1 auto;"></div>
+        <div class="pills" id="langPills" style="flex:0 1 auto; max-width:100%; min-width:0;"></div>
       </div>
 
       <!-- Swipeable Category Ribbon -->
