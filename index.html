@@ -1622,8 +1622,14 @@
 
       .nav-inner { padding: 11px 14px; }
       .hero { padding: 22px 0 18px; gap: 16px; }
-      .hero-actions { width: 100%; }
-      .hero-actions .btn { flex: 1; }
+      .hero-actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .hero-actions .btn { width: 100%; padding: 10px 12px; }
+      .hero-actions .btn:first-child { grid-column: 1 / -1; }
       .hero-stats { width: 100%; }
       .hstat { flex: 1; padding: 10px 8px; min-width: 0; }
 
