@@ -627,22 +627,6 @@
     }
     .pill-count { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; opacity: 0.6; }
 
-    .active-filter-bar {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 9px 13px;
-      margin-bottom: 16px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border-hover);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--text-2);
-    }
-    .active-filter-bar.show { display: flex; }
-
     /* ===== SECTIONS & CARDS ===== */
     .section-head {
       display: flex;
@@ -1773,12 +1757,6 @@
         <div class="pills" id="topicPills"></div>
       </div>
     </section>
-
-    <!-- Active Filter Indicator + 1-Tap Reset -->
-    <div class="active-filter-bar" id="activeFilterBar">
-      <span id="activeFilterSummary">Filtered</span>
-      <button class="btn btn-xs" id="clearFiltersBtn" type="button">Clear all</button>
-    </div>
 
     <!-- Picked Today -->
     <section class="picked-wrap" id="pickedSection">
@@ -3199,16 +3177,7 @@
         (lang) => `<button class="pill ${activeLang === lang ? 'active' : ''}" data-lang="${esc(lang)}">${esc(lang)}</button>`
       ).join('');
 
-      const hasFilter = activeTopic !== 'all' || activeLang !== 'All' || searchQuery.trim().length > 0;
-      const bar = $('activeFilterBar');
-      bar.classList.toggle('show', hasFilter);
-      if (hasFilter) {
-        const parts = [];
-        if (activeTopic !== 'all') parts.push(activeTopic === '__mine__' ? 'My Publications' : (activeTopic === '__community__' ? 'Uploads' : formatCategoryLabel(activeTopic)));
-        if (activeLang !== 'All') parts.push(activeLang);
-        if (searchQuery.trim()) parts.push(`"${searchQuery.trim()}"`);
-        $('activeFilterSummary').textContent = `Filter: ${parts.join(' · ')}`;
-      }
+
     }
 
     function renderTopicsSheet() {
@@ -4351,11 +4320,7 @@
       setActiveDock('explore');
       $('navExploreBtn').classList.add('active');
       $('navMineBtn').classList.remove('active');
-      if (activeTopic !== 'all') {
-        activeTopic = 'all';
-        visibleLimit = PAGE_SIZE;
-        renderAll();
-      }
+      resetAllFilters();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -4472,11 +4437,6 @@
     });
     $('sheetDoneBtn').addEventListener('click', () => { closeOverlay('topicsOverlay'); setActiveDock('explore'); });
     $('closeTopics').addEventListener('click', () => { closeOverlay('topicsOverlay'); setActiveDock('explore'); });
-
-    $('clearFiltersBtn').addEventListener('click', () => {
-      resetAllFilters();
-      showToast('Filters cleared');
-    });
 
     // ===== MAIN EVENTS =====
     $('year').textContent = new Date().getFullYear();
